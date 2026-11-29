@@ -119,8 +119,8 @@ namespace QuanLyCoSoVatChat
 
             dgvExcel.ReadOnly = false;
 
-            // Không cho sửa cột báo lỗi
-            if (dgvExcel.Columns.Contains("colLoi"))
+            // Khóa cột kết quả kiểm tra để tránh người dùng sửa nhầm
+            if (dgvExcel.Columns.Contains("colloiexcel"))
             {
                 dgvExcel.Columns["colloiexcel"].ReadOnly = true;
             }

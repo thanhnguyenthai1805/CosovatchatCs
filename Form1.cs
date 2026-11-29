@@ -4,6 +4,8 @@ using ExcelDataReader;
 using System.Data;
 using System.IO;
 using System.Text;
+using ClosedXML.Excel;
+using System.Diagnostics;
 namespace QuanLyCoSoVatChat
 {
     public partial class Form1 : Form
@@ -16,6 +18,9 @@ namespace QuanLyCoSoVatChat
         private string chon = "";
         private string vaiTro;
         private string vaitrodangnhaptk;
+        private readonly Color navyDark = Color.FromArgb(25, 42, 65);
+        private readonly Color navyHover = Color.FromArgb(45, 65, 95);
+        private readonly Color navyBorder = Color.FromArgb(55, 80, 115);
         public Form1(string vaitrodangnhap, string tendangnhap)
         {
 
@@ -28,6 +33,40 @@ namespace QuanLyCoSoVatChat
             loadData();
             phanquyen();
             onOff(false);
+           
+                
+            if (vaiTro == "Admin")
+            {
+                KiemTraThongBaoQuenMatKhau(false);
+                KiemTraThongBaoBaoHong(false);
+            }
+
+        }
+        private void StyleSidebarButton(Button btn, string text, int tabIndex)
+        {
+            btn.BackColor = navyDark;
+            btn.Cursor = Cursors.Hand;
+            btn.FlatAppearance.BorderColor = navyBorder;
+            btn.FlatAppearance.BorderSize = 1;
+            btn.FlatAppearance.MouseOverBackColor = navyHover;
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btn.ForeColor = Color.White;
+            btn.Margin = new Padding(0, 0, 0, 10);
+            btn.Padding = new Padding(14, 0, 0, 0);
+            btn.Size = new Size(215, 46);
+            btn.TabIndex = tabIndex;
+            btn.Text = text;
+            btn.TextAlign = ContentAlignment.MiddleLeft;
+            btn.UseVisualStyleBackColor = false;
+        }
+        private void StyleFieldLabel(Label lbl, string text)
+        {
+            lbl.Anchor = AnchorStyles.Left;
+            lbl.AutoSize = true;
+            lbl.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lbl.ForeColor = Color.FromArgb(30, 41, 59);
+            lbl.Text = text;
         }
         private void phanquyen()
         {
@@ -39,16 +78,24 @@ namespace QuanLyCoSoVatChat
             btnLamtrong.Visible = laAddmin;
             btnThoat.Visible = laAddmin;
             btnNhapexcel.Visible = laAddmin;
+            btnThemloai.Visible = laAddmin;
+            btnnewuser.Visible = laAddmin;
+            btnXuatExcel.Visible = laAddmin;
+            btnPheDuyetMK.Visible = laAddmin;
 
+            btnDanhSach.Visible = true;
+            btnDongmain.Visible = true;
             btnTimkiem.Visible = true;
             btnLoadtable.Visible = true;
-
+            btnXuatExcel.Visible = true;
             txtTen.ReadOnly = !laAddmin;
             txtPhong.ReadOnly = !laAddmin;
             txtSoluong.ReadOnly = !laAddmin;
-            txtNgaynhap.ReadOnly = !laAddmin;
+            txtNgaynhap.ReadOnly = true;
             txtGhichu.ReadOnly = !laAddmin;
-            this.Text = laAddmin ? "Quản lý cơ sở vật chất -Admin " : "Quản lý cơ sở vật chất - User";
+            this.Text = laAddmin ? "Quản lý cơ sở vật chất - Admin" : "Quản lý cơ sở vật chất - User";
+            btnTrangThai.Visible = true;
+            btnTrangThai.Text = laAddmin ? "🛠   Quản lý trạng thái" : "🛠   Báo hỏng / Trạng thái";
         }
         private void clearForm()
         {
@@ -117,6 +164,22 @@ namespace QuanLyCoSoVatChat
 
             return danhSach;
         }
+        private void onOff(Boolean a)
+        {
+            btnThem.Enabled = !a;
+            btnCapnhat.Enabled = !a;
+            btnLamtrong.Enabled = !a;
+            btnXoa.Enabled = !a;
+            btnLuu.Enabled = a;
+            btnThoat.Enabled = a;
+            btnNhapexcel.Enabled = !a;
+            btnThemloai.Enabled = !a;
+            btnnewuser.Enabled = !a;
+            btnXuatExcel.Enabled = !a;
+            btnPheDuyetMK.Enabled = !a;
+            btnTrangThai.Enabled = !a;
+        }
+
         private HashSet<string> LayDanhSachTinhTrang()
         {
             HashSet<string> danhSach = new HashSet<string>(
@@ -276,7 +339,6 @@ namespace QuanLyCoSoVatChat
         {
             clearForm();
         }
-
         private void cboPhong_SelectedIndexChanged(object sender, EventArgs e)
         {
 
@@ -329,16 +391,7 @@ namespace QuanLyCoSoVatChat
         {
 
         }
-        private void onOff(Boolean a)
-        {
-            btnThem.Enabled = !a;
-            btnCapnhat.Enabled = !a;
-            btnLamtrong.Enabled = !a;
-            btnXoa.Enabled = !a;
-            btnLuu.Enabled = a;
-            btnThoat.Enabled = a;
-        }
-
+        
         private void btnLuu_Click(object sender, EventArgs e)
         {
             // Kiểm tra dữ liệu bắt buộc
@@ -681,6 +734,290 @@ namespace QuanLyCoSoVatChat
                     MessageBox.Show("Bảng cơ sở vật chất đã được cập nhật!");
                 }
             }
+        }
+
+        private void btnDongmain_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show(
+
+                "Bạn có muốn đóng chương trình không",
+                "Xác nhận đóng",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+
+                );
+            if (result == DialogResult.Yes)
+            {
+                this.Close();
+            }
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void txtTen_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void flpMenu_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void lblBrand_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            if (dgvCosovatchat.Rows.Count == 0)
+            {
+                MessageBox.Show("Không có dữ liệu để xuất ra Excel!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            // 2. Mở hộp thoại chọn nơi lưu file
+            using (SaveFileDialog sfd = new SaveFileDialog())
+            {
+                sfd.Title = "Chọn nơi lưu file Excel";
+                sfd.Filter = "Excel Workbook (*.xlsx)|*.xlsx";
+                sfd.FileName = "DanhSachCoSoVatChat_" + DateTime.Now.ToString("ddMMyyyy_HHmm") + ".xlsx";
+
+                if (sfd.ShowDialog() != DialogResult.OK)
+                    return;
+
+                try
+                {
+                    using (var workbook = new XLWorkbook())
+                    {
+                        var ws = workbook.Worksheets.Add("CoSoVatChat");
+
+                        // Lấy danh sách các cột đang hiển thị trên bảng (bỏ qua cột ẩn như MaLoai)
+                        var visibleCols = dgvCosovatchat.Columns
+                            .Cast<DataGridViewColumn>()
+                            .Where(c => c.Visible)
+                            .OrderBy(c => c.DisplayIndex)
+                            .ToList();
+
+                        int tongSoCot = visibleCols.Count;
+
+                        // 3. Tạo dòng tiêu đề lớn ở trên cùng
+                        ws.Cell(1, 1).Value = "DANH SÁCH CƠ SỞ VẬT CHẤT";
+                        ws.Range(1, 1, 1, tongSoCot).Merge();
+                        ws.Cell(1, 1).Style.Font.Bold = true;
+                        ws.Cell(1, 1).Style.Font.FontSize = 15;
+                        ws.Cell(1, 1).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+
+                        ws.Cell(2, 1).Value = "Ngày xuất báo cáo: " + DateTime.Now.ToString("dd/MM/yyyy HH:mm");
+                        ws.Range(2, 1, 2, tongSoCot).Merge();
+                        ws.Cell(2, 1).Style.Font.Italic = true;
+                        ws.Cell(2, 1).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+
+                        // 4. Ghi tiêu đề các cột (dòng 4)
+                        int dongHeader = 4;
+                        for (int c = 0; c < tongSoCot; c++)
+                        {
+                            var cell = ws.Cell(dongHeader, c + 1);
+                            cell.Value = visibleCols[c].HeaderText;
+                            cell.Style.Font.Bold = true;
+                            cell.Style.Font.FontColor = XLColor.White;
+                            cell.Style.Fill.BackgroundColor = XLColor.FromArgb(20, 38, 60);
+                            cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                        }
+
+                        // 5. Ghi từng dòng dữ liệu từ DataGridView sang Excel (từ dòng 5)
+                        int dongHienTai = dongHeader + 1;
+                        foreach (DataGridViewRow row in dgvCosovatchat.Rows)
+                        {
+                            if (row.IsNewRow) continue;
+
+                            for (int c = 0; c < tongSoCot; c++)
+                            {
+                                object giaTri = row.Cells[visibleCols[c].Index].Value;
+                                var cell = ws.Cell(dongHienTai, c + 1);
+
+                                if (giaTri == null || giaTri == DBNull.Value)
+                                {
+                                    cell.Value = "";
+                                }
+                                else if (giaTri is DateTime dt)
+                                {
+                                    cell.Value = dt.ToString("yyyy-MM-dd");
+                                    cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                                }
+                                else if (int.TryParse(giaTri.ToString(), out int so) && visibleCols[c].Name == "ColSoluong")
+                                {
+                                    cell.Value = so;
+                                    cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                                }
+                                else
+                                {
+                                    cell.Value = giaTri.ToString();
+                                }
+                            }
+                            dongHienTai++;
+                        }
+
+                        // 6. Kẻ khung viền bảng và tự động căn độ rộng cột
+                        var vungBang = ws.Range(dongHeader, 1, dongHienTai - 1, tongSoCot);
+                        vungBang.Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                        vungBang.Style.Border.InsideBorder = XLBorderStyleValues.Thin;
+
+                        ws.Columns().AdjustToContents();
+
+                        // Lưu file
+                        workbook.SaveAs(sfd.FileName);
+                    }
+
+                    // 7. Hỏi người dùng có muốn mở file vừa xuất không
+                    if (MessageBox.Show("Xuất file Excel thành công!\nBạn có muốn mở file ngay bây giờ không?",
+                        "Thành công", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                    {
+                        Process.Start(new ProcessStartInfo(sfd.FileName) { UseShellExecute = true });
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi xuất Excel: " + ex.Message, "Lỗi",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+
+        private void KiemTraThongBaoQuenMatKhau(bool hienHopThoai)
+        {
+            try
+            {
+                using (SqlConnection conn = DatabaseConnection.GetConnection())
+                {
+                    if (conn.State == ConnectionState.Closed)
+                        conn.Open();
+
+                    string sql = "SELECT COUNT(*) FROM YeuCauQuenMatKhau WHERE TrangThai = N'Chờ duyệt'";
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        int soYeuCau = Convert.ToInt32(cmd.ExecuteScalar());
+                        if (soYeuCau > 0)
+                        {
+                            btnPheDuyetMK.Text = $"🔔   Phê duyệt MK ({soYeuCau})";
+                            btnPheDuyetMK.BackColor = Color.FromArgb(180, 83, 9);
+
+                            if (hienHopThoai && MessageBox.Show(
+                                $"Có {soYeuCau} yêu cầu quên mật khẩu từ User đang chờ phê duyệt.\nBạn có muốn mở danh sách phê duyệt ngay bây giờ không?",
+                                "Thông báo yêu cầu mật khẩu",
+                                MessageBoxButtons.YesNo,
+                                MessageBoxIcon.Information) == DialogResult.Yes)
+                            {
+                                using (FrmPheDuyetMatKhau f = new FrmPheDuyetMatKhau())
+                                {
+                                    f.ShowDialog();
+                                }
+                                KiemTraThongBaoQuenMatKhau(false);
+                            }
+                        }
+                        else
+                        {
+                            btnPheDuyetMK.Text = "🔔   Phê duyệt MK";
+                            btnPheDuyetMK.BackColor = Color.FromArgb(20, 38, 60);
+                        }
+                    }
+                }
+            }
+            catch
+            {
+                // Bỏ qua nếu chưa tạo bảng YeuCauQuenMatKhau
+            }
+        }
+
+        private void btnPheDuyetMK_Click(object sender, EventArgs e)
+        {
+            if (vaiTro != "Admin")
+            {
+                MessageBox.Show("Bạn không có quyền truy cập chức năng này!");
+                return;
+            }
+
+            using (FrmPheDuyetMatKhau f = new FrmPheDuyetMatKhau())
+            {
+                f.ShowDialog();
+            }
+
+            KiemTraThongBaoQuenMatKhau(false);
+        }
+
+        private void btnPheDuyetMK_Click_1(object sender, EventArgs e)
+        {
+
+        }
+        private void KiemTraThongBaoBaoHong(bool hienHopThoai)
+        {
+            try
+            {
+                using (SqlConnection conn = DatabaseConnection.GetConnection())
+                {
+                    if (conn.State == ConnectionState.Closed)
+                        conn.Open();
+
+                    string sql = "SELECT COUNT(*) FROM BaoCaoHuHong WHERE TrangThaiXuLy = N'Chờ xử lý'";
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        int soBaoCao = Convert.ToInt32(cmd.ExecuteScalar());
+                        if (soBaoCao > 0)
+                        {
+                            btnTrangThai.Text = $"🛠   QL Trạng thái ({soBaoCao})";
+                            btnTrangThai.BackColor = Color.FromArgb(180, 83, 9);
+
+                            if (hienHopThoai && MessageBox.Show(
+                                $"Có {soBaoCao} báo cáo hư hỏng cơ sở vật chất đang chờ xử lý.\nBạn có muốn mở danh sách để kiểm tra ngay không?",
+                                "Thông báo báo hỏng CSVC",
+                                MessageBoxButtons.YesNo,
+                                MessageBoxIcon.Warning) == DialogResult.Yes)
+                            {
+                                using (FrmTrangthai f = new FrmTrangthai(vaiTro, vaitrodangnhaptk, chon))
+                                {
+                                    f.ShowDialog();
+                                }
+                                loadData();
+                                KiemTraThongBaoBaoHong(false);
+                            }
+                        }
+                        else
+                        {
+                            btnTrangThai.Text = "🛠   Quản lý trạng thái";
+                            btnTrangThai.BackColor = Color.FromArgb(20, 38, 60);
+                        }
+                    }
+                }
+            }
+            catch
+            {
+                // Bỏ qua nếu chưa tạo bảng BaoCaoHuHong
+            }
+        }
+
+        private void btnTrangThai_Click(object sender, EventArgs e)
+        {
+            using (FrmTrangthai f = new FrmTrangthai(vaiTro, vaitrodangnhaptk, chon))
+            {
+                f.ShowDialog();
+            }
+
+            // Tải lại bảng chính để cập nhật ngay tình trạng Hỏng / Đang sửa chữa / Đang sử dụng
+            loadData();
+
+            if (vaiTro == "Admin")
+                KiemTraThongBaoBaoHong(false);
         }
     }
 

@@ -10,6 +10,7 @@ namespace QuanLyCoSoVatChat
         private int trangThai = 0;
         private string maChon = "";
         private string tendangnhaptk;
+
         public FrmTaikhoan(String vaitro, string tendangnhap)
         {
             InitializeComponent();
@@ -41,6 +42,7 @@ namespace QuanLyCoSoVatChat
             lamTrong();
             onOff(true);
         }
+
         private bool KiemTraMatKhau(string matKhau)
         {
             // Ít nhất 8 ký tự
@@ -61,6 +63,15 @@ namespace QuanLyCoSoVatChat
 
             return true;
         }
+
+        private bool KiemTraGmail(string gmail)
+        {
+            if (string.IsNullOrWhiteSpace(gmail))
+                return false;
+
+            return Regex.IsMatch(gmail, @"^[a-zA-Z0-9._%+-]+@gmail\.com$", RegexOptions.IgnoreCase);
+        }
+
         private string TaoMaTaiKhoan(SqlConnection conn)
         {
             int so = 1;
@@ -70,9 +81,9 @@ namespace QuanLyCoSoVatChat
                 string ma = "TK" + so.ToString("D3");
 
                 string sql = @"
-            SELECT COUNT(*)
-            FROM TaiKhoan
-            WHERE MaTaiKhoan = @MaTaiKhoan";
+                    SELECT COUNT(*)
+                    FROM TaiKhoan
+                    WHERE MaTaiKhoan = @MaTaiKhoan";
 
                 using (SqlCommand cmd = new SqlCommand(sql, conn))
                 {
@@ -90,12 +101,13 @@ namespace QuanLyCoSoVatChat
                 so++;
             }
         }
+
         private void loadTaikhoan()
         {
             string sql = @"
-        SELECT MaTaiKhoan, TenDangNhap, MatKhau, VaiTro, NgayTao
-        FROM TaiKhoan
-        ORDER BY MaTaiKhoan ASC";
+                SELECT MaTaiKhoan, TenDangNhap, Gmail, MatKhau, VaiTro, NgayTao
+                FROM TaiKhoan
+                ORDER BY MaTaiKhoan ASC";
 
             try
             {
@@ -124,8 +136,8 @@ namespace QuanLyCoSoVatChat
             {
                 MessageBox.Show("Lỗi tải tài khoản: " + ex.Message);
             }
-
         }
+
         private void onOff(Boolean a)
         {
             BtnThemTK.Enabled = a;
@@ -137,16 +149,19 @@ namespace QuanLyCoSoVatChat
             BtnThoatTk.Enabled = !a;
 
             txtTendangnhap.ReadOnly = a;
+            txtGmail.ReadOnly = a;
             txtMatkhau.ReadOnly = a;
             cboVaitro.Enabled = !a;
 
             txtMataikhoan.ReadOnly = true;
             txtNgaytao.ReadOnly = true;
         }
+
         private void lamTrong()
         {
             txtMataikhoan.Clear();
             txtTendangnhap.Clear();
+            txtGmail.Clear();
             txtMatkhau.Clear();
             txtNgaytao.Clear();
 
@@ -160,43 +175,18 @@ namespace QuanLyCoSoVatChat
 
         private void FrmTaikhoan_Load(object sender, EventArgs e)
         {
-
         }
 
         private void dgvTaikhoan_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0)
-                return;
-
-            DataGridViewRow row = dgvTaikhoan.Rows[e.RowIndex];
-
-            txtMataikhoan.Text =
-                row.Cells["MaTaiKhoan"].Value.ToString();
-
-            txtTendangnhap.Text =
-                row.Cells["TenDangNhap"].Value.ToString();
-
-            cboVaitro.Text =
-                row.Cells["VaiTro"].Value.ToString();
-
-            txtNgaytao.Text =
-                Convert.ToDateTime(row.Cells["NgayTao"].Value)
-                .ToString("dd/MM/yyyy HH:mm");
-
-            // Không tải mật khẩu ra giao diện
-            txtMatkhau.Clear();
-
-            maChon = row.Cells["colMaTaiKhoan"].Value?.ToString() ?? "";
+            dgvTaikhoan_CellClick(sender, e);
         }
 
         private void BtnThemTK_Click(object sender, EventArgs e)
         {
             lamTrong();
-
             trangThai = 1;
-
             onOff(false);
-
             txtTendangnhap.Focus();
         }
 
@@ -209,9 +199,7 @@ namespace QuanLyCoSoVatChat
             }
 
             trangThai = -1;
-
             onOff(false);
-
             txtTendangnhap.Focus();
         }
 
@@ -223,7 +211,6 @@ namespace QuanLyCoSoVatChat
                 return;
             }
 
-            // Không cho xóa chính tài khoản đang đăng nhập
             if (txtTendangnhap.Text == tendangnhaptk)
             {
                 MessageBox.Show("Không thể xóa tài khoản đang đăng nhập!");
@@ -247,20 +234,19 @@ namespace QuanLyCoSoVatChat
                         conn.Open();
 
                     string sql = @"
-                DELETE FROM TaiKhoan
-                WHERE MaTaiKhoan = @MaTaiKhoan";
+                        DELETE FROM TaiKhoan
+                        WHERE MaTaiKhoan = @MaTaiKhoan";
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
                         cmd.Parameters.Add("@MaTaiKhoan", SqlDbType.VarChar, 10)
-                     .Value = maChon;
+                            .Value = maChon;
 
                         int ketQua = cmd.ExecuteNonQuery();
 
                         if (ketQua > 0)
                         {
                             MessageBox.Show("Xóa tài khoản thành công!");
-
                             loadTaikhoan();
                             lamTrong();
                         }
@@ -275,11 +261,53 @@ namespace QuanLyCoSoVatChat
 
         private void BtnLuuTk_Click(object sender, EventArgs e)
         {
-
             string tenDangNhap = txtTendangnhap.Text.Trim();
+            string gmail = txtGmail.Text.Trim();
             string matKhau = txtMatkhau.Text;
             string vaiTro = cboVaitro.Text;
-            if (!KiemTraMatKhau(matKhau))
+
+            if (trangThai != 1 && trangThai != -1)
+            {
+                MessageBox.Show("Vui lòng nhấn Thêm hoặc Sửa trước!");
+                return;
+            }
+
+            // Kiểm tra tên đăng nhập
+            if (string.IsNullOrWhiteSpace(tenDangNhap))
+            {
+                MessageBox.Show("Vui lòng nhập tên đăng nhập!");
+                txtTendangnhap.Focus();
+                return;
+            }
+
+            // Kiểm tra Gmail (bắt buộc khi thêm mới, hoặc kiểm tra định dạng nếu có nhập khi sửa)
+            if (trangThai == 1 && string.IsNullOrWhiteSpace(gmail))
+            {
+                MessageBox.Show("Vui lòng nhập địa chỉ Gmail khi tạo tài khoản!");
+                txtGmail.Focus();
+                return;
+            }
+
+            if (!string.IsNullOrWhiteSpace(gmail) && !KiemTraGmail(gmail))
+            {
+                MessageBox.Show(
+                    "Gmail không hợp lệ!\nVui lòng nhập đúng định dạng @gmail.com (ví dụ: ten@gmail.com).",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                txtGmail.Focus();
+                return;
+            }
+
+            // Kiểm tra mật khẩu khi thêm mới
+            if (trangThai == 1 && string.IsNullOrWhiteSpace(matKhau))
+            {
+                MessageBox.Show("Vui lòng nhập mật khẩu!");
+                txtMatkhau.Focus();
+                return;
+            }
+
+            if ((trangThai == 1 || !string.IsNullOrWhiteSpace(matKhau)) && !KiemTraMatKhau(matKhau))
             {
                 MessageBox.Show(
                     "Mật khẩu không hợp lệ!\n\n" +
@@ -295,32 +323,11 @@ namespace QuanLyCoSoVatChat
                 txtMatkhau.Focus();
                 return;
             }
-            // Kiểm tra tên đăng nhập
-            if (string.IsNullOrWhiteSpace(tenDangNhap))
-            {
-                MessageBox.Show("Vui lòng nhập tên đăng nhập!");
-                txtTendangnhap.Focus();
-                return;
-            }
-
-            // Kiểm tra mật khẩu khi thêm mới
-            if (trangThai == 1 && string.IsNullOrWhiteSpace(matKhau))
-            {
-                MessageBox.Show("Vui lòng nhập mật khẩu!");
-                txtMatkhau.Focus();
-                return;
-            }
 
             if (cboVaitro.SelectedIndex == -1)
             {
                 MessageBox.Show("Vui lòng chọn vai trò!");
                 cboVaitro.Focus();
-                return;
-            }
-
-            if (trangThai != 1 && trangThai != -1)
-            {
-                MessageBox.Show("Vui lòng nhấn Thêm hoặc Sửa trước!");
                 return;
             }
 
@@ -335,34 +342,32 @@ namespace QuanLyCoSoVatChat
 
                     if (trangThai == 1)
                     {
-                        // Thêm tài khoản
                         sql = @"
-                        INSERT INTO TaiKhoan
-                        (MaTaiKhoan, TenDangNhap, MatKhau, VaiTro)
-                        VALUES
-                        (@MaTaiKhoan, @TenDangNhap, @MatKhau, @VaiTro)";
+                            INSERT INTO TaiKhoan
+                            (MaTaiKhoan, TenDangNhap, Gmail, MatKhau, VaiTro)
+                            VALUES
+                            (@MaTaiKhoan, @TenDangNhap, @Gmail, @MatKhau, @VaiTro)";
                     }
                     else
                     {
-                        // Cập nhật thông tin
                         if (string.IsNullOrWhiteSpace(matKhau))
                         {
-                            // Không đổi mật khẩu
                             sql = @"
-                        UPDATE TaiKhoan
-                        SET TenDangNhap = @TenDangNhap,
-                            VaiTro = @VaiTro
-                        WHERE MaTaiKhoan = @MaTaiKhoan";
+                                UPDATE TaiKhoan
+                                SET TenDangNhap = @TenDangNhap,
+                                    Gmail = @Gmail,
+                                    VaiTro = @VaiTro
+                                WHERE MaTaiKhoan = @MaTaiKhoan";
                         }
                         else
                         {
-                            // Có nhập mật khẩu mới
                             sql = @"
-                        UPDATE TaiKhoan
-                        SET TenDangNhap = @TenDangNhap,
-                            MatKhau = @MatKhau,
-                            VaiTro = @VaiTro
-                        WHERE MaTaiKhoan = @MaTaiKhoan";
+                                UPDATE TaiKhoan
+                                SET TenDangNhap = @TenDangNhap,
+                                    Gmail = @Gmail,
+                                    MatKhau = @MatKhau,
+                                    VaiTro = @VaiTro
+                                WHERE MaTaiKhoan = @MaTaiKhoan";
                         }
                     }
 
@@ -371,12 +376,13 @@ namespace QuanLyCoSoVatChat
                         cmd.Parameters.Add("@TenDangNhap", SqlDbType.NVarChar, 50)
                             .Value = tenDangNhap;
 
+                        cmd.Parameters.Add("@Gmail", SqlDbType.NVarChar, 100)
+                            .Value = string.IsNullOrWhiteSpace(gmail) ? (object)DBNull.Value : gmail;
+
                         cmd.Parameters.Add("@VaiTro", SqlDbType.NVarChar, 20)
                             .Value = vaiTro;
 
-                        // Chỉ thêm tham số mật khẩu nếu cần
-                        if (trangThai == 1 ||
-                            !string.IsNullOrWhiteSpace(matKhau))
+                        if (trangThai == 1 || !string.IsNullOrWhiteSpace(matKhau))
                         {
                             cmd.Parameters.Add("@MatKhau", SqlDbType.NVarChar, 255)
                                 .Value = matKhau;
@@ -384,15 +390,12 @@ namespace QuanLyCoSoVatChat
 
                         if (trangThai == 1)
                         {
-                            // Tạo mã tài khoản chưa được sử dụng
                             string maMoi = TaoMaTaiKhoan(conn);
-
                             cmd.Parameters.Add("@MaTaiKhoan", SqlDbType.VarChar, 10)
                                 .Value = maMoi;
                         }
                         else if (trangThai == -1)
                         {
-                            // Mã tài khoản đang được chọn
                             cmd.Parameters.Add("@MaTaiKhoan", SqlDbType.VarChar, 10)
                                 .Value = maChon;
                         }
@@ -423,7 +426,10 @@ namespace QuanLyCoSoVatChat
             {
                 if (ex.Number == 2601 || ex.Number == 2627)
                 {
-                    MessageBox.Show("Tên đăng nhập đã tồn tại!");
+                    if (ex.Message.Contains("UX_TaiKhoan_Gmail") || ex.Message.Contains("Gmail"))
+                        MessageBox.Show("Gmail này đã được sử dụng cho tài khoản khác!");
+                    else
+                        MessageBox.Show("Tên đăng nhập đã tồn tại!");
                 }
                 else
                 {
@@ -439,9 +445,7 @@ namespace QuanLyCoSoVatChat
         private void BtnLamtrongTk_Click(object sender, EventArgs e)
         {
             lamTrong();
-
             trangThai = 0;
-
             onOff(true);
         }
 
@@ -466,6 +470,9 @@ namespace QuanLyCoSoVatChat
             txtTendangnhap.Text =
                 row.Cells["colTenDangNhap"].Value?.ToString() ?? "";
 
+            txtGmail.Text =
+                row.Cells["colGmail"].Value?.ToString() ?? "";
+
             txtMatkhau.Text =
                 row.Cells["colMatKhau"].Value?.ToString() ?? "";
 
@@ -483,18 +490,20 @@ namespace QuanLyCoSoVatChat
             {
                 txtNgaytao.Clear();
             }
-
-
         }
 
         private void label9_Click(object sender, EventArgs e)
         {
-
         }
 
         private void BtnExit_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void label11_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

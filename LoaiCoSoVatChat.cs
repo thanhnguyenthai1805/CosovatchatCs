@@ -60,6 +60,8 @@ namespace QuanLyCoSoVatChat
 
             btnLuuloai.Enabled = !a;
             btnThoatloai.Enabled = !a;
+
+            txtTenloai.ReadOnly = a;
         }
         private void lamtrong()
         {
@@ -104,6 +106,8 @@ namespace QuanLyCoSoVatChat
 
         private void button5_Click(object sender, EventArgs e)
         {
+            lamtrong();
+            trangthai = 0;
             onOff(true);
         }
 

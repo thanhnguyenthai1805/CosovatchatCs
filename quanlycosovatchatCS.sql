@@ -108,4 +108,27 @@ VALUES
 ('TT003', N'Đang sửa chữa'),
 ('TT004', N'Thanh lý');
 
+ALTER TABLE TaiKhoan
+ADD Gmail NVARCHAR(100) NULL;
+GO
 
+-- Tạo ràng buộc không trùng Gmail (bỏ qua các dòng cũ đang để trống NULL)
+CREATE UNIQUE INDEX UX_TaiKhoan_Gmail
+ON TaiKhoan(Gmail)
+WHERE Gmail IS NOT NULL;
+GO
+IF COL_LENGTH('TaiKhoan', 'Gmail') IS NULL
+BEGIN
+    ALTER TABLE TaiKhoan ADD Gmail NVARCHAR(100) NULL;
+END
+GO
+
+CREATE TABLE YeuCauQuenMatKhau (
+    MaYeuCau INT IDENTITY(1,1) PRIMARY KEY,
+    MaTaiKhoan VARCHAR(10) NOT NULL,
+    TenDangNhap NVARCHAR(50) NOT NULL,
+    Gmail NVARCHAR(100) NOT NULL,
+    NgayYeuCau DATETIME NOT NULL DEFAULT GETDATE(),
+    TrangThai NVARCHAR(30) NOT NULL DEFAULT N'Chờ duyệt'
+);
+GO

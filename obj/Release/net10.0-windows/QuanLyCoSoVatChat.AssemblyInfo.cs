@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("QuanLyCoSoVatChat")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fc5459ddeb8ccea71c31261fc2f94dfd13b660f3")]
 [assembly: System.Reflection.AssemblyProductAttribute("QuanLyCoSoVatChat")]
 [assembly: System.Reflection.AssemblyTitleAttribute("QuanLyCoSoVatChat")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

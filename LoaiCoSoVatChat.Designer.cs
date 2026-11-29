@@ -1,11 +1,15 @@
-﻿using Microsoft.Data.SqlClient;
+﻿using System;
 using System.Data;
+using System.Drawing;
+using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
 
 namespace QuanLyCoSoVatChat
 {
     partial class LoaiCoSoVatChat
     {
         private System.ComponentModel.IContainer components = null;
+
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -14,6 +18,7 @@ namespace QuanLyCoSoVatChat
             }
             base.Dispose(disposing);
         }
+
         private void loadLoai()
         {
             string sql = @"
@@ -38,75 +43,288 @@ namespace QuanLyCoSoVatChat
                         dgvLoaicosovatchat.ClearSelection();
                         dgvLoaicosovatchat.CurrentCell = null;
                     }
-
                 }
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi tải loại cơ sở vật chất: " + ex.Message);
             }
-
         }
+
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            pnlSidebar = new Panel();
+            flpMenu = new FlowLayoutPanel();
+            btnThemloai = new Button();
+            btnCapnhatloai = new Button();
+            btnXoaloai = new Button();
+            btnLamtrong = new Button();
+            pnlSidebarBottom = new Panel();
+            btnThoatdangnhap = new Button();
+            pnlSidebarTop = new Panel();
+            lblBrand = new Label();
+            pnlMain = new Panel();
             panel1 = new Panel();
             dgvLoaicosovatchat = new DataGridView();
             colMaloai = new DataGridViewTextBoxColumn();
             colTenloai = new DataGridViewTextBoxColumn();
-            panel2 = new Panel();
-            label1 = new Label();
             panel3 = new Panel();
-            txtTenloai = new TextBox();
+            tlpInputs = new TableLayoutPanel();
+            label2 = new Label();
             txtMaloai = new TextBox();
-            btnLamtrong = new Button();
+            label3 = new Label();
+            txtTenloai = new TextBox();
+            flpDetailButtons = new FlowLayoutPanel();
             btnThoatloai = new Button();
             btnLuuloai = new Button();
-            btnXoaloai = new Button();
-            btnCapnhatloai = new Button();
-            btnThemloai = new Button();
-            label3 = new Label();
-            label2 = new Label();
-            btnThoatdangnhap = new Button();
+            lblDetailTitle = new Label();
+            panel2 = new Panel();
+            label1 = new Label();
+            pnlSidebar.SuspendLayout();
+            flpMenu.SuspendLayout();
+            pnlSidebarBottom.SuspendLayout();
+            pnlSidebarTop.SuspendLayout();
+            pnlMain.SuspendLayout();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvLoaicosovatchat).BeginInit();
-            panel2.SuspendLayout();
             panel3.SuspendLayout();
+            tlpInputs.SuspendLayout();
+            flpDetailButtons.SuspendLayout();
+            panel2.SuspendLayout();
             SuspendLayout();
+            // 
+            // pnlSidebar
+            // 
+            pnlSidebar.BackColor = Color.FromArgb(20, 38, 60);
+            pnlSidebar.Controls.Add(flpMenu);
+            pnlSidebar.Controls.Add(pnlSidebarBottom);
+            pnlSidebar.Controls.Add(pnlSidebarTop);
+            pnlSidebar.Dock = DockStyle.Left;
+            pnlSidebar.Location = new Point(0, 0);
+            pnlSidebar.Name = "pnlSidebar";
+            pnlSidebar.Size = new Size(245, 680);
+            pnlSidebar.TabIndex = 0;
+            // 
+            // flpMenu
+            // 
+            flpMenu.Controls.Add(btnThemloai);
+            flpMenu.Controls.Add(btnCapnhatloai);
+            flpMenu.Controls.Add(btnXoaloai);
+            flpMenu.Controls.Add(btnLamtrong);
+            flpMenu.Dock = DockStyle.Fill;
+            flpMenu.FlowDirection = FlowDirection.TopDown;
+            flpMenu.Location = new Point(0, 84);
+            flpMenu.Name = "flpMenu";
+            flpMenu.Padding = new Padding(14, 10, 14, 10);
+            flpMenu.Size = new Size(245, 524);
+            flpMenu.TabIndex = 0;
+            flpMenu.WrapContents = false;
+            // 
+            // btnThemloai
+            // 
+            btnThemloai.BackColor = Color.FromArgb(20, 38, 60);
+            btnThemloai.Cursor = Cursors.Hand;
+            btnThemloai.FlatAppearance.BorderColor = Color.FromArgb(72, 95, 122);
+            btnThemloai.FlatAppearance.MouseOverBackColor = Color.FromArgb(34, 58, 88);
+            btnThemloai.FlatStyle = FlatStyle.Flat;
+            btnThemloai.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btnThemloai.ForeColor = Color.White;
+            btnThemloai.Location = new Point(14, 10);
+            btnThemloai.Margin = new Padding(0, 0, 0, 10);
+            btnThemloai.Name = "btnThemloai";
+            btnThemloai.Padding = new Padding(14, 0, 0, 0);
+            btnThemloai.Size = new Size(215, 46);
+            btnThemloai.TabIndex = 2;
+            btnThemloai.Text = "➕   Thêm mới";
+            btnThemloai.TextAlign = ContentAlignment.MiddleLeft;
+            btnThemloai.UseVisualStyleBackColor = false;
+            btnThemloai.Click += btnThemloai_Click;
+            // 
+            // btnCapnhatloai
+            // 
+            btnCapnhatloai.BackColor = Color.FromArgb(20, 38, 60);
+            btnCapnhatloai.Cursor = Cursors.Hand;
+            btnCapnhatloai.FlatAppearance.BorderColor = Color.FromArgb(72, 95, 122);
+            btnCapnhatloai.FlatAppearance.MouseOverBackColor = Color.FromArgb(34, 58, 88);
+            btnCapnhatloai.FlatStyle = FlatStyle.Flat;
+            btnCapnhatloai.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btnCapnhatloai.ForeColor = Color.White;
+            btnCapnhatloai.Location = new Point(14, 66);
+            btnCapnhatloai.Margin = new Padding(0, 0, 0, 10);
+            btnCapnhatloai.Name = "btnCapnhatloai";
+            btnCapnhatloai.Padding = new Padding(14, 0, 0, 0);
+            btnCapnhatloai.Size = new Size(215, 46);
+            btnCapnhatloai.TabIndex = 3;
+            btnCapnhatloai.Text = "📝   Cập nhật";
+            btnCapnhatloai.TextAlign = ContentAlignment.MiddleLeft;
+            btnCapnhatloai.UseVisualStyleBackColor = false;
+            btnCapnhatloai.Click += btnCapnhatloai_Click;
+            // 
+            // btnXoaloai
+            // 
+            btnXoaloai.BackColor = Color.FromArgb(20, 38, 60);
+            btnXoaloai.Cursor = Cursors.Hand;
+            btnXoaloai.FlatAppearance.BorderColor = Color.FromArgb(72, 95, 122);
+            btnXoaloai.FlatAppearance.MouseOverBackColor = Color.FromArgb(34, 58, 88);
+            btnXoaloai.FlatStyle = FlatStyle.Flat;
+            btnXoaloai.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btnXoaloai.ForeColor = Color.White;
+            btnXoaloai.Location = new Point(14, 122);
+            btnXoaloai.Margin = new Padding(0, 0, 0, 10);
+            btnXoaloai.Name = "btnXoaloai";
+            btnXoaloai.Padding = new Padding(14, 0, 0, 0);
+            btnXoaloai.Size = new Size(215, 46);
+            btnXoaloai.TabIndex = 4;
+            btnXoaloai.Text = "🗑   Xóa";
+            btnXoaloai.TextAlign = ContentAlignment.MiddleLeft;
+            btnXoaloai.UseVisualStyleBackColor = false;
+            btnXoaloai.Click += btnXoaloai_Click;
+            // 
+            // btnLamtrong
+            // 
+            btnLamtrong.BackColor = Color.FromArgb(20, 38, 60);
+            btnLamtrong.Cursor = Cursors.Hand;
+            btnLamtrong.FlatAppearance.BorderColor = Color.FromArgb(72, 95, 122);
+            btnLamtrong.FlatAppearance.MouseOverBackColor = Color.FromArgb(34, 58, 88);
+            btnLamtrong.FlatStyle = FlatStyle.Flat;
+            btnLamtrong.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btnLamtrong.ForeColor = Color.White;
+            btnLamtrong.Location = new Point(14, 178);
+            btnLamtrong.Margin = new Padding(0, 0, 0, 10);
+            btnLamtrong.Name = "btnLamtrong";
+            btnLamtrong.Padding = new Padding(14, 0, 0, 0);
+            btnLamtrong.Size = new Size(215, 46);
+            btnLamtrong.TabIndex = 7;
+            btnLamtrong.Text = "🔄   Làm trống";
+            btnLamtrong.TextAlign = ContentAlignment.MiddleLeft;
+            btnLamtrong.UseVisualStyleBackColor = false;
+            btnLamtrong.Click += btnLamtrong_Click;
+            // 
+            // pnlSidebarBottom
+            // 
+            pnlSidebarBottom.Controls.Add(btnThoatdangnhap);
+            pnlSidebarBottom.Dock = DockStyle.Bottom;
+            pnlSidebarBottom.Location = new Point(0, 608);
+            pnlSidebarBottom.Name = "pnlSidebarBottom";
+            pnlSidebarBottom.Padding = new Padding(14, 10, 14, 14);
+            pnlSidebarBottom.Size = new Size(245, 72);
+            pnlSidebarBottom.TabIndex = 1;
+            // 
+            // btnThoatdangnhap
+            // 
+            btnThoatdangnhap.BackColor = Color.FromArgb(20, 38, 60);
+            btnThoatdangnhap.Cursor = Cursors.Hand;
+            btnThoatdangnhap.Dock = DockStyle.Fill;
+            btnThoatdangnhap.FlatAppearance.BorderColor = Color.FromArgb(72, 95, 122);
+            btnThoatdangnhap.FlatAppearance.MouseOverBackColor = Color.FromArgb(185, 28, 28);
+            btnThoatdangnhap.FlatStyle = FlatStyle.Flat;
+            btnThoatdangnhap.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btnThoatdangnhap.ForeColor = Color.White;
+            btnThoatdangnhap.Location = new Point(14, 10);
+            btnThoatdangnhap.Margin = new Padding(0);
+            btnThoatdangnhap.Name = "btnThoatdangnhap";
+            btnThoatdangnhap.Size = new Size(217, 48);
+            btnThoatdangnhap.TabIndex = 10;
+            btnThoatdangnhap.Text = "⬅   Đóng";
+            btnThoatdangnhap.UseVisualStyleBackColor = false;
+            btnThoatdangnhap.Click += btnThoatdangnhap_Click;
+            // 
+            // pnlSidebarTop
+            // 
+            pnlSidebarTop.Controls.Add(lblBrand);
+            pnlSidebarTop.Dock = DockStyle.Top;
+            pnlSidebarTop.Location = new Point(0, 0);
+            pnlSidebarTop.Name = "pnlSidebarTop";
+            pnlSidebarTop.Padding = new Padding(12, 20, 12, 10);
+            pnlSidebarTop.Size = new Size(245, 84);
+            pnlSidebarTop.TabIndex = 2;
+            // 
+            // lblBrand
+            // 
+            lblBrand.Dock = DockStyle.Fill;
+            lblBrand.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblBrand.ForeColor = Color.White;
+            lblBrand.Location = new Point(12, 20);
+            lblBrand.Name = "lblBrand";
+            lblBrand.Size = new Size(221, 54);
+            lblBrand.TabIndex = 0;
+            lblBrand.Text = "LOẠI CSVC";
+            lblBrand.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // pnlMain
+            // 
+            pnlMain.BackColor = Color.FromArgb(238, 242, 247);
+            pnlMain.Controls.Add(panel1);
+            pnlMain.Controls.Add(panel3);
+            pnlMain.Controls.Add(panel2);
+            pnlMain.Dock = DockStyle.Fill;
+            pnlMain.Location = new Point(245, 0);
+            pnlMain.Name = "pnlMain";
+            pnlMain.Padding = new Padding(18, 14, 18, 14);
+            pnlMain.Size = new Size(885, 680);
+            pnlMain.TabIndex = 1;
             // 
             // panel1
             // 
-            panel1.BorderStyle = BorderStyle.Fixed3D;
+            panel1.BackColor = Color.White;
+            panel1.BorderStyle = BorderStyle.FixedSingle;
             panel1.Controls.Add(dgvLoaicosovatchat);
-            panel1.Location = new Point(12, 173);
+            panel1.Dock = DockStyle.Fill;
+            panel1.Location = new Point(18, 86);
             panel1.Name = "panel1";
-            panel1.Size = new Size(549, 439);
+            panel1.Padding = new Padding(0, 10, 0, 0);
+            panel1.Size = new Size(849, 365);
             panel1.TabIndex = 0;
             // 
             // dgvLoaicosovatchat
             // 
             dgvLoaicosovatchat.AllowUserToAddRows = false;
-            dgvLoaicosovatchat.AllowUserToOrderColumns = true;
-            dgvLoaicosovatchat.AllowUserToResizeColumns = false;
+            dgvLoaicosovatchat.AllowUserToDeleteRows = false;
             dgvLoaicosovatchat.AllowUserToResizeRows = false;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(248, 250, 252);
+            dgvLoaicosovatchat.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvLoaicosovatchat.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvLoaicosovatchat.BackgroundColor = SystemColors.ButtonHighlight;
-            dgvLoaicosovatchat.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvLoaicosovatchat.BackgroundColor = Color.White;
+            dgvLoaicosovatchat.BorderStyle = BorderStyle.None;
+            dgvLoaicosovatchat.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvLoaicosovatchat.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(226, 232, 240);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = Color.FromArgb(30, 41, 59);
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvLoaicosovatchat.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvLoaicosovatchat.ColumnHeadersHeight = 38;
+            dgvLoaicosovatchat.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvLoaicosovatchat.Columns.AddRange(new DataGridViewColumn[] { colMaloai, colTenloai });
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = SystemColors.Window;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(30, 41, 59);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(219, 234, 254);
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(15, 23, 42);
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgvLoaicosovatchat.DefaultCellStyle = dataGridViewCellStyle3;
             dgvLoaicosovatchat.Dock = DockStyle.Fill;
-            dgvLoaicosovatchat.GridColor = SystemColors.HighlightText;
-            dgvLoaicosovatchat.Location = new Point(0, 0);
+            dgvLoaicosovatchat.EditMode = DataGridViewEditMode.EditProgrammatically;
+            dgvLoaicosovatchat.EnableHeadersVisualStyles = false;
+            dgvLoaicosovatchat.GridColor = Color.FromArgb(226, 232, 240);
+            dgvLoaicosovatchat.Location = new Point(0, 10);
             dgvLoaicosovatchat.MultiSelect = false;
             dgvLoaicosovatchat.Name = "dgvLoaicosovatchat";
+            dgvLoaicosovatchat.ReadOnly = true;
             dgvLoaicosovatchat.RowHeadersVisible = false;
             dgvLoaicosovatchat.RowHeadersWidth = 51;
+            dgvLoaicosovatchat.RowTemplate.Height = 34;
             dgvLoaicosovatchat.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvLoaicosovatchat.Size = new Size(545, 435);
+            dgvLoaicosovatchat.Size = new Size(847, 353);
             dgvLoaicosovatchat.TabIndex = 0;
             dgvLoaicosovatchat.CellClick += dgvLoaicosovatchat_CellClick;
             dgvLoaicosovatchat.CellContentClick += dgvLoaicosovatchat_CellContentClick;
@@ -114,193 +332,221 @@ namespace QuanLyCoSoVatChat
             // colMaloai
             // 
             colMaloai.DataPropertyName = "maloai";
-            colMaloai.FillWeight = 30F;
-            colMaloai.HeaderText = "Mã";
+            colMaloai.FillWeight = 35F;
+            colMaloai.HeaderText = "Mã loại";
             colMaloai.MinimumWidth = 6;
             colMaloai.Name = "colMaloai";
             colMaloai.ReadOnly = true;
+            colMaloai.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // colTenloai
             // 
             colTenloai.DataPropertyName = "tenloai";
-            colTenloai.HeaderText = "Tên loại";
+            colTenloai.FillWeight = 65F;
+            colTenloai.HeaderText = "Tên loại cơ sở vật chất";
             colTenloai.MinimumWidth = 6;
             colTenloai.Name = "colTenloai";
             colTenloai.ReadOnly = true;
-            // 
-            // panel2
-            // 
-            panel2.BackColor = SystemColors.ActiveCaption;
-            panel2.Controls.Add(label1);
-            panel2.Location = new Point(12, 12);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(1059, 144);
-            panel2.TabIndex = 1;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Arial Rounded MT Bold", 28.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.ForeColor = SystemColors.ButtonHighlight;
-            label1.Location = new Point(3, 28);
-            label1.Name = "label1";
-            label1.Size = new Size(604, 54);
-            label1.TabIndex = 0;
-            label1.Text = "Quản lý loại cơ sở vật chất";
-            label1.Click += label1_Click;
+            colTenloai.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // panel3
             // 
-            panel3.BorderStyle = BorderStyle.Fixed3D;
-            panel3.Controls.Add(btnThoatdangnhap);
-            panel3.Controls.Add(txtTenloai);
-            panel3.Controls.Add(txtMaloai);
-            panel3.Controls.Add(btnLamtrong);
-            panel3.Controls.Add(btnThoatloai);
-            panel3.Controls.Add(btnLuuloai);
-            panel3.Controls.Add(btnXoaloai);
-            panel3.Controls.Add(btnCapnhatloai);
-            panel3.Controls.Add(btnThemloai);
-            panel3.Controls.Add(label3);
-            panel3.Controls.Add(label2);
-            panel3.Location = new Point(567, 173);
+            panel3.BackColor = Color.FromArgb(228, 234, 242);
+            panel3.BorderStyle = BorderStyle.FixedSingle;
+            panel3.Controls.Add(tlpInputs);
+            panel3.Controls.Add(flpDetailButtons);
+            panel3.Controls.Add(lblDetailTitle);
+            panel3.Dock = DockStyle.Bottom;
+            panel3.Location = new Point(18, 451);
             panel3.Name = "panel3";
-            panel3.Size = new Size(504, 437);
+            panel3.Padding = new Padding(18, 10, 18, 12);
+            panel3.Size = new Size(849, 215);
             panel3.TabIndex = 2;
             // 
-            // txtTenloai
+            // tlpInputs
             // 
-            txtTenloai.Font = new Font("Segoe UI Semibold", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            txtTenloai.Location = new Point(107, 109);
-            txtTenloai.Name = "txtTenloai";
-            txtTenloai.Size = new Size(378, 38);
-            txtTenloai.TabIndex = 9;
-            txtTenloai.TextChanged += textBox2_TextChanged;
+            tlpInputs.ColumnCount = 2;
+            tlpInputs.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 115F));
+            tlpInputs.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tlpInputs.Controls.Add(label2, 0, 0);
+            tlpInputs.Controls.Add(txtMaloai, 1, 0);
+            tlpInputs.Controls.Add(label3, 0, 1);
+            tlpInputs.Controls.Add(txtTenloai, 1, 1);
+            tlpInputs.Dock = DockStyle.Fill;
+            tlpInputs.Location = new Point(18, 42);
+            tlpInputs.Name = "tlpInputs";
+            tlpInputs.RowCount = 2;
+            tlpInputs.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tlpInputs.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tlpInputs.Size = new Size(811, 115);
+            tlpInputs.TabIndex = 1;
+            // 
+            // label2
+            // 
+            label2.Anchor = AnchorStyles.Left;
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            label2.ForeColor = Color.FromArgb(30, 41, 59);
+            label2.Location = new Point(3, 17);
+            label2.Name = "label2";
+            label2.Size = new Size(69, 23);
+            label2.TabIndex = 0;
+            label2.Text = "Mã loại";
+            label2.Click += label2_Click;
             // 
             // txtMaloai
             // 
-            txtMaloai.Font = new Font("Segoe UI Semibold", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            txtMaloai.Location = new Point(107, 46);
+            txtMaloai.BackColor = Color.FromArgb(241, 245, 249);
+            txtMaloai.Dock = DockStyle.Fill;
+            txtMaloai.Font = new Font("Segoe UI", 10.5F);
+            txtMaloai.Location = new Point(118, 12);
+            txtMaloai.Margin = new Padding(3, 12, 3, 12);
             txtMaloai.Name = "txtMaloai";
-            txtMaloai.Size = new Size(378, 38);
+            txtMaloai.Size = new Size(690, 31);
             txtMaloai.TabIndex = 8;
             // 
-            // btnLamtrong
+            // label3
             // 
-            btnLamtrong.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnLamtrong.Location = new Point(359, 280);
-            btnLamtrong.Name = "btnLamtrong";
-            btnLamtrong.Size = new Size(143, 54);
-            btnLamtrong.TabIndex = 7;
-            btnLamtrong.Text = "Làm trống";
-            btnLamtrong.UseVisualStyleBackColor = true;
-            btnLamtrong.Click += btnLamtrong_Click;
+            label3.Anchor = AnchorStyles.Left;
+            label3.AutoSize = true;
+            label3.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            label3.ForeColor = Color.FromArgb(30, 41, 59);
+            label3.Location = new Point(3, 74);
+            label3.Name = "label3";
+            label3.Size = new Size(71, 23);
+            label3.TabIndex = 1;
+            label3.Text = "Tên loại";
+            // 
+            // txtTenloai
+            // 
+            txtTenloai.Dock = DockStyle.Fill;
+            txtTenloai.Font = new Font("Segoe UI", 10.5F);
+            txtTenloai.Location = new Point(118, 69);
+            txtTenloai.Margin = new Padding(3, 12, 3, 12);
+            txtTenloai.Name = "txtTenloai";
+            txtTenloai.Size = new Size(690, 31);
+            txtTenloai.TabIndex = 9;
+            txtTenloai.TextChanged += textBox2_TextChanged;
+            // 
+            // flpDetailButtons
+            // 
+            flpDetailButtons.Controls.Add(btnThoatloai);
+            flpDetailButtons.Controls.Add(btnLuuloai);
+            flpDetailButtons.Dock = DockStyle.Bottom;
+            flpDetailButtons.FlowDirection = FlowDirection.RightToLeft;
+            flpDetailButtons.Location = new Point(18, 157);
+            flpDetailButtons.Name = "flpDetailButtons";
+            flpDetailButtons.Padding = new Padding(0, 6, 0, 0);
+            flpDetailButtons.Size = new Size(811, 44);
+            flpDetailButtons.TabIndex = 2;
             // 
             // btnThoatloai
             // 
-            btnThoatloai.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnThoatloai.Location = new Point(205, 280);
+            btnThoatloai.BackColor = Color.FromArgb(108, 122, 137);
+            btnThoatloai.Cursor = Cursors.Hand;
+            btnThoatloai.FlatAppearance.BorderSize = 0;
+            btnThoatloai.FlatStyle = FlatStyle.Flat;
+            btnThoatloai.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnThoatloai.ForeColor = Color.White;
+            btnThoatloai.Location = new Point(709, 6);
+            btnThoatloai.Margin = new Padding(10, 0, 0, 0);
             btnThoatloai.Name = "btnThoatloai";
-            btnThoatloai.Size = new Size(143, 54);
+            btnThoatloai.Size = new Size(102, 36);
             btnThoatloai.TabIndex = 6;
-            btnThoatloai.Text = "Thoát";
-            btnThoatloai.UseVisualStyleBackColor = true;
+            btnThoatloai.Text = "Hủy";
+            btnThoatloai.UseVisualStyleBackColor = false;
             btnThoatloai.Click += button5_Click;
             // 
             // btnLuuloai
             // 
-            btnLuuloai.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnLuuloai.Location = new Point(30, 280);
+            btnLuuloai.BackColor = Color.FromArgb(37, 117, 212);
+            btnLuuloai.Cursor = Cursors.Hand;
+            btnLuuloai.FlatAppearance.BorderSize = 0;
+            btnLuuloai.FlatStyle = FlatStyle.Flat;
+            btnLuuloai.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnLuuloai.ForeColor = Color.White;
+            btnLuuloai.Location = new Point(597, 6);
+            btnLuuloai.Margin = new Padding(10, 0, 0, 0);
             btnLuuloai.Name = "btnLuuloai";
-            btnLuuloai.Size = new Size(143, 54);
+            btnLuuloai.Size = new Size(102, 36);
             btnLuuloai.TabIndex = 5;
             btnLuuloai.Text = "Lưu";
-            btnLuuloai.UseVisualStyleBackColor = true;
+            btnLuuloai.UseVisualStyleBackColor = false;
             btnLuuloai.Click += btnLuuloai_Click;
             // 
-            // btnXoaloai
+            // lblDetailTitle
             // 
-            btnXoaloai.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnXoaloai.Location = new Point(359, 191);
-            btnXoaloai.Name = "btnXoaloai";
-            btnXoaloai.Size = new Size(143, 54);
-            btnXoaloai.TabIndex = 4;
-            btnXoaloai.Text = "Xóa";
-            btnXoaloai.UseVisualStyleBackColor = true;
-            btnXoaloai.Click += btnXoaloai_Click;
+            lblDetailTitle.Dock = DockStyle.Top;
+            lblDetailTitle.Font = new Font("Segoe UI", 12.5F, FontStyle.Bold);
+            lblDetailTitle.ForeColor = Color.FromArgb(15, 23, 42);
+            lblDetailTitle.Location = new Point(18, 10);
+            lblDetailTitle.Name = "lblDetailTitle";
+            lblDetailTitle.Size = new Size(811, 32);
+            lblDetailTitle.TabIndex = 0;
+            lblDetailTitle.Text = "Thông tin loại cơ sở vật chất";
+            lblDetailTitle.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // btnCapnhatloai
+            // panel2
             // 
-            btnCapnhatloai.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnCapnhatloai.Location = new Point(205, 191);
-            btnCapnhatloai.Name = "btnCapnhatloai";
-            btnCapnhatloai.Size = new Size(143, 54);
-            btnCapnhatloai.TabIndex = 3;
-            btnCapnhatloai.Text = "Cập nhật";
-            btnCapnhatloai.UseVisualStyleBackColor = true;
-            btnCapnhatloai.Click += btnCapnhatloai_Click;
+            panel2.BackColor = Color.FromArgb(20, 38, 60);
+            panel2.Controls.Add(label1);
+            panel2.Dock = DockStyle.Top;
+            panel2.Location = new Point(18, 14);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(849, 72);
+            panel2.TabIndex = 1;
             // 
-            // btnThemloai
+            // label1
             // 
-            btnThemloai.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnThemloai.Location = new Point(30, 191);
-            btnThemloai.Name = "btnThemloai";
-            btnThemloai.Size = new Size(143, 54);
-            btnThemloai.TabIndex = 2;
-            btnThemloai.Text = "Thêm mới";
-            btnThemloai.UseVisualStyleBackColor = true;
-            btnThemloai.Click += btnThemloai_Click;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(30, 121);
-            label3.Name = "label3";
-            label3.Size = new Size(71, 20);
-            label3.TabIndex = 1;
-            label3.Text = "Tên Loại :";
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(30, 64);
-            label2.Name = "label2";
-            label2.Size = new Size(37, 20);
-            label2.TabIndex = 0;
-            label2.Text = "Mã :";
-            label2.Click += label2_Click;
-            // 
-            // btnThoatdangnhap
-            // 
-            btnThoatdangnhap.Font = new Font("Segoe UI Semibold", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnThoatdangnhap.Location = new Point(359, 372);
-            btnThoatdangnhap.Name = "btnThoatdangnhap";
-            btnThoatdangnhap.Size = new Size(138, 46);
-            btnThoatdangnhap.TabIndex = 10;
-            btnThoatdangnhap.Text = "Thoát";
-            btnThoatdangnhap.UseVisualStyleBackColor = true;
-            btnThoatdangnhap.Click += btnThoatdangnhap_Click;
+            label1.Dock = DockStyle.Fill;
+            label1.Font = new Font("Segoe UI", 18.5F, FontStyle.Bold);
+            label1.ForeColor = Color.White;
+            label1.Location = new Point(0, 0);
+            label1.Name = "label1";
+            label1.Size = new Size(849, 72);
+            label1.TabIndex = 0;
+            label1.Text = "QUẢN LÝ LOẠI CƠ SỞ VẬT CHẤT";
+            label1.TextAlign = ContentAlignment.MiddleCenter;
+            label1.Click += label1_Click;
             // 
             // LoaiCoSoVatChat
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1083, 624);
-            Controls.Add(panel3);
-            Controls.Add(panel2);
-            Controls.Add(panel1);
+            ClientSize = new Size(1130, 680);
+            Controls.Add(pnlMain);
+            Controls.Add(pnlSidebar);
+            MinimumSize = new Size(920, 580);
             Name = "LoaiCoSoVatChat";
-            Text = "LoaiCoSoVatChat";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Quản lý loại cơ sở vật chất";
+            pnlSidebar.ResumeLayout(false);
+            flpMenu.ResumeLayout(false);
+            pnlSidebarBottom.ResumeLayout(false);
+            pnlSidebarTop.ResumeLayout(false);
+            pnlMain.ResumeLayout(false);
             panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvLoaicosovatchat).EndInit();
-            panel2.ResumeLayout(false);
-            panel2.PerformLayout();
             panel3.ResumeLayout(false);
-            panel3.PerformLayout();
+            tlpInputs.ResumeLayout(false);
+            tlpInputs.PerformLayout();
+            flpDetailButtons.ResumeLayout(false);
+            panel2.ResumeLayout(false);
             ResumeLayout(false);
         }
 
         #endregion
+
+        private Panel pnlSidebar;
+        private Panel pnlSidebarTop;
+        private Label lblBrand;
+        private FlowLayoutPanel flpMenu;
+        private Panel pnlSidebarBottom;
+
+        private Panel pnlMain;
+        private TableLayoutPanel tlpInputs;
+        private FlowLayoutPanel flpDetailButtons;
+        private Label lblDetailTitle;
 
         private Panel panel1;
         private Panel panel2;
@@ -317,8 +563,8 @@ namespace QuanLyCoSoVatChat
         private Button btnThemloai;
         private Label label3;
         private Label label2;
+        private Button btnThoatdangnhap;
         private DataGridViewTextBoxColumn colMaloai;
         private DataGridViewTextBoxColumn colTenloai;
-        private Button btnThoatdangnhap;
     }
 }
