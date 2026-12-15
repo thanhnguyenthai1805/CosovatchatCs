@@ -216,7 +216,7 @@ namespace QuanLyCoSoVatChat
             txtMatkhau.Location = new Point(12, 8);
             txtMatkhau.Name = "txtMatkhau";
             txtMatkhau.PlaceholderText = "Nhập mật khẩu...";
-            txtMatkhau.Size = new Size(344, 25);
+            txtMatkhau.Size = new Size(342, 25);
             txtMatkhau.TabIndex = 0;
             txtMatkhau.UseSystemPasswordChar = true;
             // 
@@ -228,7 +228,7 @@ namespace QuanLyCoSoVatChat
             ptceye.ErrorImage = null;
             ptceye.Image = (Image)resources.GetObject("ptceye.Image");
             ptceye.InitialImage = null;
-            ptceye.Location = new Point(356, 8);
+            ptceye.Location = new Point(354, 8);
             ptceye.Name = "ptceye";
             ptceye.Size = new Size(32, 26);
             ptceye.SizeMode = PictureBoxSizeMode.Zoom;
@@ -245,9 +245,9 @@ namespace QuanLyCoSoVatChat
             ptceye_off.ErrorImage = null;
             ptceye_off.Image = (Image)resources.GetObject("ptceye_off.Image");
             ptceye_off.InitialImage = null;
-            ptceye_off.Location = new Point(388, 8);
+            ptceye_off.Location = new Point(386, 8);
             ptceye_off.Name = "ptceye_off";
-            ptceye_off.Size = new Size(32, 26);
+            ptceye_off.Size = new Size(34, 26);
             ptceye_off.SizeMode = PictureBoxSizeMode.Zoom;
             ptceye_off.TabIndex = 2;
             ptceye_off.TabStop = false;

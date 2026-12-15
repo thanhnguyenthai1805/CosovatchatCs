@@ -21,9 +21,10 @@ namespace QuanLyCoSoVatChat
 
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             pnlSidebar = new Panel();
             flpMenu = new FlowLayoutPanel();
             btnDanhSach = new Button();
@@ -44,14 +45,6 @@ namespace QuanLyCoSoVatChat
             pnlMain = new Panel();
             panel2 = new Panel();
             dgvCosovatchat = new DataGridView();
-            colma = new DataGridViewTextBoxColumn();
-            colTen = new DataGridViewTextBoxColumn();
-            colLoai = new DataGridViewTextBoxColumn();
-            colPhong = new DataGridViewTextBoxColumn();
-            ColSoluong = new DataGridViewTextBoxColumn();
-            colTinhtrang = new DataGridViewTextBoxColumn();
-            ColNgaynhap = new DataGridViewTextBoxColumn();
-            ColGhichu = new DataGridViewTextBoxColumn();
             panel3 = new Panel();
             tlpInputs = new TableLayoutPanel();
             label13 = new Label();
@@ -83,6 +76,14 @@ namespace QuanLyCoSoVatChat
             panel1 = new Panel();
             label1 = new Label();
             label12 = new Label();
+            colma = new DataGridViewTextBoxColumn();
+            colTen = new DataGridViewTextBoxColumn();
+            colLoai = new DataGridViewTextBoxColumn();
+            colPhong = new DataGridViewTextBoxColumn();
+            ColSoluong = new DataGridViewTextBoxColumn();
+            colTinhtrang = new DataGridViewTextBoxColumn();
+            ColNgaynhap = new DataGridViewTextBoxColumn();
+            ColGhichu = new DataGridViewTextBoxColumn();
             pnlSidebar.SuspendLayout();
             flpMenu.SuspendLayout();
             pnlSidebarBottom.SuspendLayout();
@@ -424,32 +425,32 @@ namespace QuanLyCoSoVatChat
             dgvCosovatchat.AllowUserToAddRows = false;
             dgvCosovatchat.AllowUserToDeleteRows = false;
             dgvCosovatchat.AllowUserToResizeRows = false;
-            dataGridViewCellStyle4.BackColor = Color.FromArgb(248, 250, 252);
-            dgvCosovatchat.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(248, 250, 252);
+            dgvCosovatchat.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvCosovatchat.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvCosovatchat.BackgroundColor = Color.White;
             dgvCosovatchat.BorderStyle = BorderStyle.None;
             dgvCosovatchat.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvCosovatchat.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = Color.FromArgb(226, 232, 240);
-            dataGridViewCellStyle5.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            dataGridViewCellStyle5.ForeColor = Color.FromArgb(30, 41, 59);
-            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
-            dgvCosovatchat.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(226, 232, 240);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = Color.FromArgb(30, 41, 59);
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvCosovatchat.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvCosovatchat.ColumnHeadersHeight = 38;
             dgvCosovatchat.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvCosovatchat.Columns.AddRange(new DataGridViewColumn[] { colma, colTen, colLoai, colPhong, ColSoluong, colTinhtrang, ColNgaynhap, ColGhichu });
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = SystemColors.Window;
-            dataGridViewCellStyle6.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle6.ForeColor = Color.FromArgb(30, 41, 59);
-            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(219, 234, 254);
-            dataGridViewCellStyle6.SelectionForeColor = Color.FromArgb(15, 23, 42);
-            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
-            dgvCosovatchat.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = SystemColors.Window;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle4.ForeColor = Color.FromArgb(30, 41, 59);
+            dataGridViewCellStyle4.SelectionBackColor = Color.FromArgb(219, 234, 254);
+            dataGridViewCellStyle4.SelectionForeColor = Color.FromArgb(15, 23, 42);
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
+            dgvCosovatchat.DefaultCellStyle = dataGridViewCellStyle4;
             dgvCosovatchat.Dock = DockStyle.Fill;
             dgvCosovatchat.EditMode = DataGridViewEditMode.EditProgrammatically;
             dgvCosovatchat.EnableHeadersVisualStyles = false;
@@ -466,85 +467,6 @@ namespace QuanLyCoSoVatChat
             dgvCosovatchat.TabIndex = 1;
             dgvCosovatchat.CellClick += dgvCosovatchat_CellClick;
             dgvCosovatchat.CellContentClick += dgvCosovatchat_CellContentClick;
-            // 
-            // colma
-            // 
-            colma.DataPropertyName = "Ma";
-            colma.FillWeight = 60F;
-            colma.HeaderText = "Mã";
-            colma.MinimumWidth = 6;
-            colma.Name = "colma";
-            colma.ReadOnly = true;
-            colma.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colTen
-            // 
-            colTen.DataPropertyName = "Ten";
-            colTen.FillWeight = 120F;
-            colTen.HeaderText = "Tên cơ sở";
-            colTen.MinimumWidth = 6;
-            colTen.Name = "colTen";
-            colTen.ReadOnly = true;
-            colTen.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colLoai
-            // 
-            colLoai.DataPropertyName = "Loai";
-            colLoai.FillWeight = 90F;
-            colLoai.HeaderText = "Loại";
-            colLoai.MinimumWidth = 6;
-            colLoai.Name = "colLoai";
-            colLoai.ReadOnly = true;
-            colLoai.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colPhong
-            // 
-            colPhong.DataPropertyName = "PhongKhuVuc";
-            colPhong.HeaderText = "Phòng / Khu vực";
-            colPhong.MinimumWidth = 6;
-            colPhong.Name = "colPhong";
-            colPhong.ReadOnly = true;
-            colPhong.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // ColSoluong
-            // 
-            ColSoluong.DataPropertyName = "SoLuong";
-            ColSoluong.FillWeight = 65F;
-            ColSoluong.HeaderText = "Số lượng";
-            ColSoluong.MinimumWidth = 6;
-            ColSoluong.Name = "ColSoluong";
-            ColSoluong.ReadOnly = true;
-            ColSoluong.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colTinhtrang
-            // 
-            colTinhtrang.DataPropertyName = "TinhTrang";
-            colTinhtrang.FillWeight = 95F;
-            colTinhtrang.HeaderText = "Tình trạng";
-            colTinhtrang.MinimumWidth = 6;
-            colTinhtrang.Name = "colTinhtrang";
-            colTinhtrang.ReadOnly = true;
-            colTinhtrang.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // ColNgaynhap
-            // 
-            ColNgaynhap.DataPropertyName = "NgayNhap";
-            ColNgaynhap.FillWeight = 85F;
-            ColNgaynhap.HeaderText = "Ngày nhập";
-            ColNgaynhap.MinimumWidth = 6;
-            ColNgaynhap.Name = "ColNgaynhap";
-            ColNgaynhap.ReadOnly = true;
-            ColNgaynhap.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // ColGhichu
-            // 
-            ColGhichu.DataPropertyName = "GhiChu";
-            ColGhichu.FillWeight = 110F;
-            ColGhichu.HeaderText = "Ghi chú";
-            ColGhichu.MinimumWidth = 6;
-            ColGhichu.Name = "ColGhichu";
-            ColGhichu.ReadOnly = true;
-            ColGhichu.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // panel3
             // 
@@ -978,6 +900,88 @@ namespace QuanLyCoSoVatChat
             label12.Text = "Theo dõi phòng học, thiết bị và tình trạng sử dụng";
             label12.Visible = false;
             // 
+            // colma
+            // 
+            colma.DataPropertyName = "Ma";
+            dataGridViewCellStyle3.BackColor = Color.White;
+            dataGridViewCellStyle3.Font = new Font("Microsoft Sans Serif", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            colma.DefaultCellStyle = dataGridViewCellStyle3;
+            colma.FillWeight = 60F;
+            colma.HeaderText = "Mã";
+            colma.MinimumWidth = 6;
+            colma.Name = "colma";
+            colma.ReadOnly = true;
+            colma.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colTen
+            // 
+            colTen.DataPropertyName = "Ten";
+            colTen.FillWeight = 120F;
+            colTen.HeaderText = "Tên cơ sở";
+            colTen.MinimumWidth = 6;
+            colTen.Name = "colTen";
+            colTen.ReadOnly = true;
+            colTen.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colLoai
+            // 
+            colLoai.DataPropertyName = "Loai";
+            colLoai.FillWeight = 90F;
+            colLoai.HeaderText = "Loại";
+            colLoai.MinimumWidth = 6;
+            colLoai.Name = "colLoai";
+            colLoai.ReadOnly = true;
+            colLoai.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colPhong
+            // 
+            colPhong.DataPropertyName = "PhongKhuVuc";
+            colPhong.HeaderText = "Phòng / Khu vực";
+            colPhong.MinimumWidth = 6;
+            colPhong.Name = "colPhong";
+            colPhong.ReadOnly = true;
+            colPhong.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // ColSoluong
+            // 
+            ColSoluong.DataPropertyName = "SoLuong";
+            ColSoluong.FillWeight = 65F;
+            ColSoluong.HeaderText = "Số lượng";
+            ColSoluong.MinimumWidth = 6;
+            ColSoluong.Name = "ColSoluong";
+            ColSoluong.ReadOnly = true;
+            ColSoluong.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colTinhtrang
+            // 
+            colTinhtrang.DataPropertyName = "TinhTrang";
+            colTinhtrang.FillWeight = 95F;
+            colTinhtrang.HeaderText = "Tình trạng";
+            colTinhtrang.MinimumWidth = 6;
+            colTinhtrang.Name = "colTinhtrang";
+            colTinhtrang.ReadOnly = true;
+            colTinhtrang.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // ColNgaynhap
+            // 
+            ColNgaynhap.DataPropertyName = "NgayNhap";
+            ColNgaynhap.FillWeight = 85F;
+            ColNgaynhap.HeaderText = "Ngày nhập";
+            ColNgaynhap.MinimumWidth = 6;
+            ColNgaynhap.Name = "ColNgaynhap";
+            ColNgaynhap.ReadOnly = true;
+            ColNgaynhap.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // ColGhichu
+            // 
+            ColGhichu.DataPropertyName = "GhiChu";
+            ColGhichu.FillWeight = 110F;
+            ColGhichu.HeaderText = "Ghi chú";
+            ColGhichu.MinimumWidth = 6;
+            ColGhichu.Name = "ColGhichu";
+            ColGhichu.ReadOnly = true;
+            ColGhichu.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
             // FrmAdmin
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -1037,14 +1041,6 @@ namespace QuanLyCoSoVatChat
 
         private Panel panel2;
         private DataGridView dgvCosovatchat;
-        private DataGridViewTextBoxColumn colma;
-        private DataGridViewTextBoxColumn colTen;
-        private DataGridViewTextBoxColumn colLoai;
-        private DataGridViewTextBoxColumn colPhong;
-        private DataGridViewTextBoxColumn ColSoluong;
-        private DataGridViewTextBoxColumn colTinhtrang;
-        private DataGridViewTextBoxColumn ColNgaynhap;
-        private DataGridViewTextBoxColumn ColGhichu;
 
         private Panel panel3;
         private Label label2;
@@ -1073,5 +1069,13 @@ namespace QuanLyCoSoVatChat
         private Button btnLamtrong;
         private Button btnLuu;
         private Button btnThoat;
+        private DataGridViewTextBoxColumn colma;
+        private DataGridViewTextBoxColumn colTen;
+        private DataGridViewTextBoxColumn colLoai;
+        private DataGridViewTextBoxColumn colPhong;
+        private DataGridViewTextBoxColumn ColSoluong;
+        private DataGridViewTextBoxColumn colTinhtrang;
+        private DataGridViewTextBoxColumn ColNgaynhap;
+        private DataGridViewTextBoxColumn ColGhichu;
     }
 }

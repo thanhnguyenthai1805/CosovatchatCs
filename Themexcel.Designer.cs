@@ -16,72 +16,23 @@ namespace QuanLyCoSoVatChat
             }
             base.Dispose(disposing);
         }
+
         private bool laCheDoNhung = false;
+
         public void CheDoNhung(Action khiQuayLai)
         {
             laCheDoNhung = true;
-
-            // 1. Ẩn thanh sidebar trái của Themexcel vì FrmAdmin đã có sidebar rồi
-            pnlSidebar.Visible = false;
-
-            // 2. Tạo thanh nút thao tác đặt ở dưới cùng của panel4 (khối Thống kê kết quả)
-            FlowLayoutPanel flpActions = new FlowLayoutPanel();
-            flpActions.Dock = DockStyle.Bottom;
-            flpActions.FlowDirection = FlowDirection.RightToLeft;
-            flpActions.Height = 46;
-            flpActions.Padding = new Padding(0, 6, 0, 0);
-
-            // Đưa các nút từ menu trái xuống thanh nút này
-            flpActions.Controls.Add(btnLuuExcel);
-            flpActions.Controls.Add(btnchonFile);
-            flpActions.Controls.Add(btnLuusua);
-            flpActions.Controls.Add(btnSuaexcel);
-
-            foreach (Button btn in new[] { btnSuaexcel, btnLuusua, btnchonFile, btnLuuExcel })
-            {
-                btn.Height = 36;
-                btn.AutoSize = true;
-                btn.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-                btn.MinimumSize = new Size(145, 36);
-                btn.Padding = new Padding(12, 0, 14, 0);
-                btn.Margin = new Padding(10, 0, 0, 0);
-            }
-
-            // Tăng chiều cao panel4 từ 120 lên 165 để chứa vừa thanh nút mới
-            panel4.Height = 165;
-            panel4.Controls.Add(flpActions);
-
-            // 3. Tạo nút "Quay lại CSVC" đặt ở góc trên bên phải tiêu đề
-            Button btnQuayLai = new Button();
-            btnQuayLai.Text = "⬅ Quay lại CSVC";
-            btnQuayLai.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnQuayLai.ForeColor = Color.White;
-            btnQuayLai.BackColor = Color.FromArgb(37, 117, 212);
-            btnQuayLai.FlatStyle = FlatStyle.Flat;
-            btnQuayLai.FlatAppearance.BorderSize = 0;
-            btnQuayLai.Size = new Size(165, 38);
-            btnQuayLai.Dock = DockStyle.Right;
-            btnQuayLai.Cursor = Cursors.Hand;
+            btnDong.Visible = false;
+            btnQuayLai.Visible = true;
             btnQuayLai.Click += (s, e) => khiQuayLai?.Invoke();
-
-            panel1.Controls.Add(btnQuayLai);
         }
+
         #region Windows Form Designer generated code
 
         private void InitializeComponent()
         {
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            pnlSidebar = new Panel();
-            flpMenu = new FlowLayoutPanel();
-            btnSuaexcel = new Button();
-            btnLuusua = new Button();
-            btnchonFile = new Button();
-            btnLuuExcel = new Button();
-            pnlSidebarBottom = new Panel();
-            btnDong = new Button();
-            pnlSidebarTop = new Panel();
-            lblBrand = new Label();
             pnlMain = new Panel();
             panel2 = new Panel();
             dgvExcel = new DataGridView();
@@ -102,6 +53,12 @@ namespace QuanLyCoSoVatChat
             txtKhonghople = new TextBox();
             label5 = new Label();
             label4 = new Label();
+            flpActions = new FlowLayoutPanel();
+            btnDong = new Button();
+            btnLuuExcel = new Button();
+            btnchonFile = new Button();
+            btnLuusua = new Button();
+            btnSuaexcel = new Button();
             panel3 = new Panel();
             tlpFileInfo = new TableLayoutPanel();
             label3 = new Label();
@@ -109,179 +66,21 @@ namespace QuanLyCoSoVatChat
             label8 = new Label();
             txtThongbao = new TextBox();
             panel1 = new Panel();
+            pnlTitle = new Panel();
             label2 = new Label();
             label1 = new Label();
-            pnlSidebar.SuspendLayout();
-            flpMenu.SuspendLayout();
-            pnlSidebarBottom.SuspendLayout();
-            pnlSidebarTop.SuspendLayout();
+            btnQuayLai = new Button();
             pnlMain.SuspendLayout();
             panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvExcel).BeginInit();
             panel4.SuspendLayout();
             tlpStats.SuspendLayout();
+            flpActions.SuspendLayout();
             panel3.SuspendLayout();
             tlpFileInfo.SuspendLayout();
             panel1.SuspendLayout();
+            pnlTitle.SuspendLayout();
             SuspendLayout();
-            // 
-            // pnlSidebar
-            // 
-            pnlSidebar.BackColor = Color.FromArgb(20, 38, 60);
-            pnlSidebar.Controls.Add(flpMenu);
-            pnlSidebar.Controls.Add(pnlSidebarBottom);
-            pnlSidebar.Controls.Add(pnlSidebarTop);
-            pnlSidebar.Dock = DockStyle.Left;
-            pnlSidebar.Location = new Point(0, 0);
-            pnlSidebar.Name = "pnlSidebar";
-            pnlSidebar.Size = new Size(245, 760);
-            pnlSidebar.TabIndex = 0;
-            // 
-            // flpMenu
-            // 
-            flpMenu.Controls.Add(btnSuaexcel);
-            flpMenu.Controls.Add(btnLuusua);
-            flpMenu.Controls.Add(btnchonFile);
-            flpMenu.Controls.Add(btnLuuExcel);
-            flpMenu.Dock = DockStyle.Fill;
-            flpMenu.FlowDirection = FlowDirection.TopDown;
-            flpMenu.Location = new Point(0, 84);
-            flpMenu.Name = "flpMenu";
-            flpMenu.Padding = new Padding(14, 10, 14, 10);
-            flpMenu.Size = new Size(245, 604);
-            flpMenu.TabIndex = 0;
-            flpMenu.WrapContents = false;
-            // 
-            // btnSuaexcel
-            // 
-            btnSuaexcel.BackColor = Color.FromArgb(20, 38, 60);
-            btnSuaexcel.Cursor = Cursors.Hand;
-            btnSuaexcel.FlatAppearance.BorderColor = Color.FromArgb(72, 95, 122);
-            btnSuaexcel.FlatAppearance.MouseOverBackColor = Color.FromArgb(34, 58, 88);
-            btnSuaexcel.FlatStyle = FlatStyle.Flat;
-            btnSuaexcel.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            btnSuaexcel.ForeColor = Color.White;
-            btnSuaexcel.Location = new Point(14, 10);
-            btnSuaexcel.Margin = new Padding(0, 0, 0, 10);
-            btnSuaexcel.Name = "btnSuaexcel";
-            btnSuaexcel.Padding = new Padding(14, 0, 0, 0);
-            btnSuaexcel.Size = new Size(228, 46);
-            btnSuaexcel.TabIndex = 8;
-            btnSuaexcel.Text = "📝   Sửa dữ liệu";
-            btnSuaexcel.TextAlign = ContentAlignment.MiddleLeft;
-            btnSuaexcel.UseVisualStyleBackColor = false;
-            btnSuaexcel.Click += btnSuaexcel_Click;
-            // 
-            // btnLuusua
-            // 
-            btnLuusua.BackColor = Color.FromArgb(217, 119, 6);
-            btnLuusua.Cursor = Cursors.Hand;
-            btnLuusua.FlatAppearance.BorderSize = 0;
-            btnLuusua.FlatAppearance.MouseOverBackColor = Color.FromArgb(180, 95, 5);
-            btnLuusua.FlatStyle = FlatStyle.Flat;
-            btnLuusua.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            btnLuusua.ForeColor = Color.White;
-            btnLuusua.Location = new Point(14, 66);
-            btnLuusua.Margin = new Padding(0, 0, 0, 10);
-            btnLuusua.Name = "btnLuusua";
-            btnLuusua.Padding = new Padding(14, 0, 0, 0);
-            btnLuusua.Size = new Size(228, 46);
-            btnLuusua.TabIndex = 9;
-            btnLuusua.Text = "✔   Lưu chỉnh sửa";
-            btnLuusua.TextAlign = ContentAlignment.MiddleLeft;
-            btnLuusua.UseVisualStyleBackColor = false;
-            btnLuusua.Click += btnLuusua_Click;
-            // 
-            // btnchonFile
-            // 
-            btnchonFile.BackColor = Color.Red;
-            btnchonFile.Cursor = Cursors.Hand;
-            btnchonFile.FlatAppearance.BorderSize = 0;
-            btnchonFile.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 98, 182);
-            btnchonFile.FlatStyle = FlatStyle.Flat;
-            btnchonFile.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            btnchonFile.ForeColor = Color.White;
-            btnchonFile.Location = new Point(14, 122);
-            btnchonFile.Margin = new Padding(0, 0, 0, 10);
-            btnchonFile.Name = "btnchonFile";
-            btnchonFile.Padding = new Padding(14, 0, 0, 0);
-            btnchonFile.Size = new Size(228, 46);
-            btnchonFile.TabIndex = 0;
-            btnchonFile.Text = "📂   Chọn file Excel";
-            btnchonFile.TextAlign = ContentAlignment.MiddleLeft;
-            btnchonFile.UseVisualStyleBackColor = false;
-            btnchonFile.Click += btnchonFile_Click;
-            // 
-            // btnLuuExcel
-            // 
-            btnLuuExcel.BackColor = Color.FromArgb(22, 163, 74);
-            btnLuuExcel.Cursor = Cursors.Hand;
-            btnLuuExcel.FlatAppearance.BorderSize = 0;
-            btnLuuExcel.FlatAppearance.MouseOverBackColor = Color.FromArgb(21, 128, 61);
-            btnLuuExcel.FlatStyle = FlatStyle.Flat;
-            btnLuuExcel.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            btnLuuExcel.ForeColor = Color.White;
-            btnLuuExcel.Location = new Point(14, 178);
-            btnLuuExcel.Margin = new Padding(0, 0, 0, 10);
-            btnLuuExcel.Name = "btnLuuExcel";
-            btnLuuExcel.Padding = new Padding(14, 0, 0, 0);
-            btnLuuExcel.Size = new Size(228, 46);
-            btnLuuExcel.TabIndex = 4;
-            btnLuuExcel.Text = "💾   Lưu vào hệ thống";
-            btnLuuExcel.TextAlign = ContentAlignment.MiddleLeft;
-            btnLuuExcel.UseVisualStyleBackColor = false;
-            btnLuuExcel.Click += btnLuuExcel_Click;
-            // 
-            // pnlSidebarBottom
-            // 
-            pnlSidebarBottom.Controls.Add(btnDong);
-            pnlSidebarBottom.Dock = DockStyle.Bottom;
-            pnlSidebarBottom.Location = new Point(0, 688);
-            pnlSidebarBottom.Name = "pnlSidebarBottom";
-            pnlSidebarBottom.Padding = new Padding(14, 10, 14, 14);
-            pnlSidebarBottom.Size = new Size(245, 72);
-            pnlSidebarBottom.TabIndex = 1;
-            // 
-            // btnDong
-            // 
-            btnDong.BackColor = Color.FromArgb(20, 38, 60);
-            btnDong.Cursor = Cursors.Hand;
-            btnDong.Dock = DockStyle.Fill;
-            btnDong.FlatAppearance.BorderColor = Color.FromArgb(72, 95, 122);
-            btnDong.FlatAppearance.MouseOverBackColor = Color.FromArgb(185, 28, 28);
-            btnDong.FlatStyle = FlatStyle.Flat;
-            btnDong.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            btnDong.ForeColor = Color.White;
-            btnDong.Location = new Point(14, 10);
-            btnDong.Margin = new Padding(0);
-            btnDong.Name = "btnDong";
-            btnDong.Size = new Size(217, 48);
-            btnDong.TabIndex = 5;
-            btnDong.Text = "⬅   Đóng";
-            btnDong.UseVisualStyleBackColor = false;
-            btnDong.Click += btnDong_Click_1;
-            // 
-            // pnlSidebarTop
-            // 
-            pnlSidebarTop.Controls.Add(lblBrand);
-            pnlSidebarTop.Dock = DockStyle.Top;
-            pnlSidebarTop.Location = new Point(0, 0);
-            pnlSidebarTop.Name = "pnlSidebarTop";
-            pnlSidebarTop.Padding = new Padding(12, 20, 12, 10);
-            pnlSidebarTop.Size = new Size(245, 84);
-            pnlSidebarTop.TabIndex = 2;
-            // 
-            // lblBrand
-            // 
-            lblBrand.Dock = DockStyle.Fill;
-            lblBrand.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblBrand.ForeColor = Color.White;
-            lblBrand.Location = new Point(12, 20);
-            lblBrand.Name = "lblBrand";
-            lblBrand.Size = new Size(221, 54);
-            lblBrand.TabIndex = 0;
-            lblBrand.Text = "NHẬP EXCEL";
-            lblBrand.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pnlMain
             // 
@@ -291,11 +90,11 @@ namespace QuanLyCoSoVatChat
             pnlMain.Controls.Add(panel3);
             pnlMain.Controls.Add(panel1);
             pnlMain.Dock = DockStyle.Fill;
-            pnlMain.Location = new Point(245, 0);
+            pnlMain.Location = new Point(0, 0);
             pnlMain.Name = "pnlMain";
             pnlMain.Padding = new Padding(18, 14, 18, 14);
-            pnlMain.Size = new Size(1055, 760);
-            pnlMain.TabIndex = 1;
+            pnlMain.Size = new Size(1368, 829);
+            pnlMain.TabIndex = 0;
             // 
             // panel2
             // 
@@ -306,7 +105,7 @@ namespace QuanLyCoSoVatChat
             panel2.Location = new Point(18, 192);
             panel2.Name = "panel2";
             panel2.Padding = new Padding(0, 10, 0, 0);
-            panel2.Size = new Size(1019, 434);
+            panel2.Size = new Size(1332, 458);
             panel2.TabIndex = 1;
             panel2.Paint += panel2_Paint;
             // 
@@ -351,7 +150,7 @@ namespace QuanLyCoSoVatChat
             dgvExcel.RowHeadersWidth = 51;
             dgvExcel.RowTemplate.Height = 34;
             dgvExcel.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvExcel.Size = new Size(1017, 422);
+            dgvExcel.Size = new Size(1330, 446);
             dgvExcel.TabIndex = 0;
             dgvExcel.CellContentClick += dgvExcel_CellContentClick;
             // 
@@ -431,11 +230,12 @@ namespace QuanLyCoSoVatChat
             panel4.BorderStyle = BorderStyle.FixedSingle;
             panel4.Controls.Add(tlpStats);
             panel4.Controls.Add(label4);
+            panel4.Controls.Add(flpActions);
             panel4.Dock = DockStyle.Bottom;
-            panel4.Location = new Point(18, 626);
+            panel4.Location = new Point(18, 650);
             panel4.Name = "panel4";
             panel4.Padding = new Padding(16, 10, 16, 10);
-            panel4.Size = new Size(1019, 120);
+            panel4.Size = new Size(1332, 165);
             panel4.TabIndex = 3;
             // 
             // tlpStats
@@ -461,7 +261,7 @@ namespace QuanLyCoSoVatChat
             tlpStats.Padding = new Padding(0, 8, 0, 4);
             tlpStats.RowCount = 1;
             tlpStats.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpStats.Size = new Size(985, 70);
+            tlpStats.Size = new Size(1298, 69);
             tlpStats.TabIndex = 1;
             // 
             // label9
@@ -470,7 +270,7 @@ namespace QuanLyCoSoVatChat
             label9.AutoSize = true;
             label9.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             label9.ForeColor = Color.FromArgb(30, 41, 59);
-            label9.Location = new Point(3, 14);
+            label9.Location = new Point(3, 13);
             label9.Name = "label9";
             label9.Size = new Size(78, 46);
             label9.TabIndex = 6;
@@ -520,7 +320,7 @@ namespace QuanLyCoSoVatChat
             label7.AutoSize = true;
             label7.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             label7.ForeColor = Color.FromArgb(220, 38, 38);
-            label7.Location = new Point(343, 14);
+            label7.Location = new Point(343, 13);
             label7.Name = "label7";
             label7.Size = new Size(104, 46);
             label7.TabIndex = 5;
@@ -545,11 +345,11 @@ namespace QuanLyCoSoVatChat
             label5.AutoSize = true;
             label5.Font = new Font("Segoe UI", 9.5F, FontStyle.Italic);
             label5.ForeColor = Color.FromArgb(71, 85, 105);
-            label5.Location = new Point(533, 16);
+            label5.Location = new Point(533, 26);
             label5.Name = "label5";
-            label5.Size = new Size(440, 42);
+            label5.Size = new Size(615, 21);
             label5.TabIndex = 2;
-            label5.Text = "💡 Nhấn \"Sửa dữ liệu\" ở thanh bên trái để chỉnh sửa trực tiếp các ô bị lỗi trước khi lưu.";
+            label5.Text = "💡 Nhấn \"Sửa dữ liệu\" ở thanh bên dưới để chỉnh sửa trực tiếp các ô bị lỗi trước khi lưu.";
             // 
             // label4
             // 
@@ -558,10 +358,134 @@ namespace QuanLyCoSoVatChat
             label4.ForeColor = Color.FromArgb(15, 23, 42);
             label4.Location = new Point(16, 10);
             label4.Name = "label4";
-            label4.Size = new Size(985, 28);
+            label4.Size = new Size(1298, 28);
             label4.TabIndex = 0;
             label4.Text = "Thống kê kết quả kiểm tra";
             label4.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // flpActions
+            // 
+            flpActions.Controls.Add(btnDong);
+            flpActions.Controls.Add(btnLuuExcel);
+            flpActions.Controls.Add(btnchonFile);
+            flpActions.Controls.Add(btnLuusua);
+            flpActions.Controls.Add(btnSuaexcel);
+            flpActions.Dock = DockStyle.Bottom;
+            flpActions.FlowDirection = FlowDirection.RightToLeft;
+            flpActions.Location = new Point(16, 107);
+            flpActions.Name = "flpActions";
+            flpActions.Padding = new Padding(0, 6, 0, 0);
+            flpActions.Size = new Size(1298, 46);
+            flpActions.TabIndex = 2;
+            // 
+            // btnDong
+            // 
+            btnDong.AutoSize = true;
+            btnDong.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            btnDong.BackColor = Color.FromArgb(108, 122, 137);
+            btnDong.Cursor = Cursors.Hand;
+            btnDong.FlatAppearance.BorderSize = 0;
+            btnDong.FlatStyle = FlatStyle.Flat;
+            btnDong.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btnDong.ForeColor = Color.White;
+            btnDong.Location = new Point(1153, 6);
+            btnDong.Margin = new Padding(10, 0, 0, 0);
+            btnDong.MinimumSize = new Size(145, 36);
+            btnDong.Name = "btnDong";
+            btnDong.Padding = new Padding(12, 0, 14, 0);
+            btnDong.Size = new Size(145, 36);
+            btnDong.TabIndex = 5;
+            btnDong.Text = "⬅   Đóng";
+            btnDong.UseVisualStyleBackColor = false;
+            btnDong.Click += btnDong_Click_1;
+            // 
+            // btnLuuExcel
+            // 
+            btnLuuExcel.AutoSize = true;
+            btnLuuExcel.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            btnLuuExcel.BackColor = Color.FromArgb(22, 163, 74);
+            btnLuuExcel.Cursor = Cursors.Hand;
+            btnLuuExcel.FlatAppearance.BorderSize = 0;
+            btnLuuExcel.FlatAppearance.MouseOverBackColor = Color.FromArgb(21, 128, 61);
+            btnLuuExcel.FlatStyle = FlatStyle.Flat;
+            btnLuuExcel.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btnLuuExcel.ForeColor = Color.White;
+            btnLuuExcel.Location = new Point(904, 6);
+            btnLuuExcel.Margin = new Padding(10, 0, 0, 0);
+            btnLuuExcel.MinimumSize = new Size(145, 36);
+            btnLuuExcel.Name = "btnLuuExcel";
+            btnLuuExcel.Padding = new Padding(12, 0, 14, 0);
+            btnLuuExcel.Size = new Size(239, 36);
+            btnLuuExcel.TabIndex = 4;
+            btnLuuExcel.Text = "💾   Lưu vào hệ thống";
+            btnLuuExcel.UseVisualStyleBackColor = false;
+            btnLuuExcel.Click += btnLuuExcel_Click;
+            // 
+            // btnchonFile
+            // 
+            btnchonFile.AutoSize = true;
+            btnchonFile.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            btnchonFile.BackColor = Color.Red;
+            btnchonFile.Cursor = Cursors.Hand;
+            btnchonFile.FlatAppearance.BorderSize = 0;
+            btnchonFile.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 98, 182);
+            btnchonFile.FlatStyle = FlatStyle.Flat;
+            btnchonFile.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btnchonFile.ForeColor = Color.White;
+            btnchonFile.Location = new Point(680, 6);
+            btnchonFile.Margin = new Padding(10, 0, 0, 0);
+            btnchonFile.MinimumSize = new Size(145, 36);
+            btnchonFile.Name = "btnchonFile";
+            btnchonFile.Padding = new Padding(12, 0, 14, 0);
+            btnchonFile.Size = new Size(214, 36);
+            btnchonFile.TabIndex = 0;
+            btnchonFile.Text = "📂   Chọn file Excel";
+            btnchonFile.UseVisualStyleBackColor = false;
+            btnchonFile.Click += btnchonFile_Click;
+            // 
+            // btnLuusua
+            // 
+            btnLuusua.AutoSize = true;
+            btnLuusua.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            btnLuusua.BackColor = Color.FromArgb(217, 119, 6);
+            btnLuusua.Cursor = Cursors.Hand;
+            btnLuusua.FlatAppearance.BorderSize = 0;
+            btnLuusua.FlatAppearance.MouseOverBackColor = Color.FromArgb(180, 95, 5);
+            btnLuusua.FlatStyle = FlatStyle.Flat;
+            btnLuusua.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btnLuusua.ForeColor = Color.White;
+            btnLuusua.Location = new Point(462, 6);
+            btnLuusua.Margin = new Padding(10, 0, 0, 0);
+            btnLuusua.MinimumSize = new Size(145, 36);
+            btnLuusua.Name = "btnLuusua";
+            btnLuusua.Padding = new Padding(12, 0, 14, 0);
+            btnLuusua.Size = new Size(208, 36);
+            btnLuusua.TabIndex = 9;
+            btnLuusua.Text = "✔   Lưu chỉnh sửa";
+            btnLuusua.UseVisualStyleBackColor = false;
+            btnLuusua.Click += btnLuusua_Click;
+            // 
+            // btnSuaexcel
+            // 
+            btnSuaexcel.AutoSize = true;
+            btnSuaexcel.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            btnSuaexcel.BackColor = Color.FromArgb(20, 38, 60);
+            btnSuaexcel.Cursor = Cursors.Hand;
+            btnSuaexcel.FlatAppearance.BorderColor = Color.FromArgb(72, 95, 122);
+            btnSuaexcel.FlatAppearance.MouseOverBackColor = Color.FromArgb(34, 58, 88);
+            btnSuaexcel.FlatStyle = FlatStyle.Flat;
+            btnSuaexcel.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btnSuaexcel.ForeColor = Color.White;
+            btnSuaexcel.Location = new Point(265, 6);
+            btnSuaexcel.Margin = new Padding(10, 0, 0, 0);
+            btnSuaexcel.MinimumSize = new Size(145, 36);
+            btnSuaexcel.Name = "btnSuaexcel";
+            btnSuaexcel.Padding = new Padding(12, 0, 14, 0);
+            btnSuaexcel.Size = new Size(187, 37);
+            btnSuaexcel.TabIndex = 8;
+            btnSuaexcel.Text = "📝   Sửa dữ liệu";
+            btnSuaexcel.UseVisualStyleBackColor = false;
+            btnSuaexcel.Click += btnSuaexcel_Click;
             // 
             // panel3
             // 
@@ -572,7 +496,7 @@ namespace QuanLyCoSoVatChat
             panel3.Location = new Point(18, 96);
             panel3.Name = "panel3";
             panel3.Padding = new Padding(14, 8, 14, 8);
-            panel3.Size = new Size(1019, 96);
+            panel3.Size = new Size(1332, 96);
             panel3.TabIndex = 2;
             // 
             // tlpFileInfo
@@ -590,7 +514,7 @@ namespace QuanLyCoSoVatChat
             tlpFileInfo.RowCount = 2;
             tlpFileInfo.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             tlpFileInfo.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tlpFileInfo.Size = new Size(989, 78);
+            tlpFileInfo.Size = new Size(1302, 78);
             tlpFileInfo.TabIndex = 0;
             // 
             // label3
@@ -614,7 +538,7 @@ namespace QuanLyCoSoVatChat
             txtDuongdan.Margin = new Padding(3, 4, 3, 4);
             txtDuongdan.Name = "txtDuongdan";
             txtDuongdan.PlaceholderText = "Chưa chọn tệp Excel (.xlsx, .xls)...";
-            txtDuongdan.Size = new Size(838, 30);
+            txtDuongdan.Size = new Size(1151, 30);
             txtDuongdan.TabIndex = 1;
             // 
             // label8
@@ -639,29 +563,39 @@ namespace QuanLyCoSoVatChat
             txtThongbao.Margin = new Padding(3, 4, 3, 4);
             txtThongbao.Name = "txtThongbao";
             txtThongbao.PlaceholderText = "Kết quả kiểm tra dữ liệu sẽ hiển thị tại đây...";
-            txtThongbao.Size = new Size(838, 30);
+            txtThongbao.Size = new Size(1151, 30);
             txtThongbao.TabIndex = 2;
             // 
             // panel1
             // 
             panel1.BackColor = Color.FromArgb(20, 38, 60);
-            panel1.Controls.Add(label2);
-            panel1.Controls.Add(label1);
+            panel1.Controls.Add(pnlTitle);
+            panel1.Controls.Add(btnQuayLai);
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(18, 14);
             panel1.Name = "panel1";
             panel1.Padding = new Padding(16, 10, 16, 10);
-            panel1.Size = new Size(1019, 82);
+            panel1.Size = new Size(1332, 82);
             panel1.TabIndex = 0;
+            // 
+            // pnlTitle
+            // 
+            pnlTitle.Controls.Add(label2);
+            pnlTitle.Controls.Add(label1);
+            pnlTitle.Dock = DockStyle.Fill;
+            pnlTitle.Location = new Point(16, 10);
+            pnlTitle.Name = "pnlTitle";
+            pnlTitle.Size = new Size(1135, 62);
+            pnlTitle.TabIndex = 2;
             // 
             // label2
             // 
             label2.Dock = DockStyle.Fill;
             label2.Font = new Font("Segoe UI", 10F);
             label2.ForeColor = Color.FromArgb(180, 198, 220);
-            label2.Location = new Point(16, 46);
+            label2.Location = new Point(0, 36);
             label2.Name = "label2";
-            label2.Size = new Size(987, 26);
+            label2.Size = new Size(1135, 26);
             label2.TabIndex = 1;
             label2.Text = "Chọn file Excel, kiểm tra tính hợp lệ của dữ liệu và lưu vào hệ thống";
             label2.TextAlign = ContentAlignment.MiddleCenter;
@@ -671,50 +605,60 @@ namespace QuanLyCoSoVatChat
             label1.Dock = DockStyle.Top;
             label1.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
             label1.ForeColor = Color.White;
-            label1.Location = new Point(16, 10);
+            label1.Location = new Point(0, 0);
             label1.Name = "label1";
-            label1.Size = new Size(987, 36);
+            label1.Size = new Size(1135, 36);
             label1.TabIndex = 0;
             label1.Text = "NHẬP DỮ LIỆU TỪ EXCEL";
             label1.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // btnQuayLai
+            // 
+            btnQuayLai.BackColor = Color.FromArgb(37, 117, 212);
+            btnQuayLai.Cursor = Cursors.Hand;
+            btnQuayLai.Dock = DockStyle.Right;
+            btnQuayLai.FlatAppearance.BorderSize = 0;
+            btnQuayLai.FlatStyle = FlatStyle.Flat;
+            btnQuayLai.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnQuayLai.ForeColor = Color.White;
+            btnQuayLai.Location = new Point(1151, 10);
+            btnQuayLai.Name = "btnQuayLai";
+            btnQuayLai.Size = new Size(165, 62);
+            btnQuayLai.TabIndex = 3;
+            btnQuayLai.Text = "⬅ Quay lại CSVC";
+            btnQuayLai.UseVisualStyleBackColor = false;
+            btnQuayLai.Visible = false;
             // 
             // Themexcel
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1300, 760);
+            ClientSize = new Size(1368, 829);
             Controls.Add(pnlMain);
-            Controls.Add(pnlSidebar);
             MinimumSize = new Size(1080, 650);
             Name = "Themexcel";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Nhập dữ liệu từ Excel";
-            pnlSidebar.ResumeLayout(false);
-            flpMenu.ResumeLayout(false);
-            pnlSidebarBottom.ResumeLayout(false);
-            pnlSidebarTop.ResumeLayout(false);
             pnlMain.ResumeLayout(false);
             panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvExcel).EndInit();
             panel4.ResumeLayout(false);
             tlpStats.ResumeLayout(false);
             tlpStats.PerformLayout();
+            flpActions.ResumeLayout(false);
+            flpActions.PerformLayout();
             panel3.ResumeLayout(false);
             tlpFileInfo.ResumeLayout(false);
             tlpFileInfo.PerformLayout();
             panel1.ResumeLayout(false);
+            pnlTitle.ResumeLayout(false);
             ResumeLayout(false);
         }
 
         #endregion
 
-        private Panel pnlSidebar;
-        private Panel pnlSidebarTop;
-        private Label lblBrand;
-        private FlowLayoutPanel flpMenu;
-        private Panel pnlSidebarBottom;
-
-        private Panel pnlMain;
+        private FlowLayoutPanel flpActions;
+        private Panel pnlMain, pnlTitle;
         private TableLayoutPanel tlpFileInfo;
         private TableLayoutPanel tlpStats;
 
@@ -732,6 +676,7 @@ namespace QuanLyCoSoVatChat
         private Label label4;
         private Button btnLuuExcel;
         private Button btnDong;
+        private Button btnQuayLai;
         private Label label5;
         private TextBox txtHople;
         private TextBox txtTongsodong;

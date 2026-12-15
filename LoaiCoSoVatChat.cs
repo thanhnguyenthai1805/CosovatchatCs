@@ -11,6 +11,7 @@ namespace QuanLyCoSoVatChat
 {
     public partial class LoaiCoSoVatChat : Form
     {
+
         private string TaoMaLoai(SqlConnection conn)
         {
             int so = 1;
@@ -50,7 +51,7 @@ namespace QuanLyCoSoVatChat
             txtMaloai.ReadOnly = true;
             onOff(true);
         }
-
+        
         private void onOff(Boolean a)
         {
             btnThemloai.Enabled = a;
@@ -71,6 +72,7 @@ namespace QuanLyCoSoVatChat
             dgvLoaicosovatchat.ClearSelection();
             dgvLoaicosovatchat.CurrentCell = null;
         }
+
         private void label1_Click(object sender, EventArgs e)
         {
 

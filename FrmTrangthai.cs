@@ -66,54 +66,9 @@ namespace QuanLyCoSoVatChat
 
         public void CheDoNhung(Action khiQuayLai)
         {
-            // 1. Ẩn sidebar trái của form con
-            pnlSidebar.Visible = false;
-
-            // 2. Đưa 5 nút chức năng xuống thanh nút ở dưới cùng panelDetail
-            var flpActions = new FlowLayoutPanel
-            {
-                Dock = DockStyle.Bottom,
-                FlowDirection = FlowDirection.RightToLeft,
-                Height = 46,
-                Padding = new Padding(0, 6, 0, 0)
-            };
-
-            flpActions.Controls.Add(btnTaiLai);
-            flpActions.Controls.Add(btnCapNhatTrangThai);
-            flpActions.Controls.Add(btnHuyBaoCao);
-            flpActions.Controls.Add(btnGuiBaoCao);
-            flpActions.Controls.Add(btnBaoCaoMoi);
-
-            foreach (Button btn in new[] { btnBaoCaoMoi, btnGuiBaoCao, btnHuyBaoCao, btnCapNhatTrangThai, btnTaiLai })
-            {
-                btn.Height = 36;
-                btn.AutoSize = true;
-                btn.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-                btn.MinimumSize = new Size(125, 36);
-                btn.Padding = new Padding(10, 0, 12, 0);
-                btn.Margin = new Padding(10, 0, 0, 0);
-            }
-
-            panelDetail.Height = 265;
-            panelDetail.Controls.Add(flpActions);
-
-            // 3. Tạo nút "Quay lại CSVC" đặt ở góc trên bên phải tiêu đề
-            var btnQuayLai = new Button
-            {
-                Text = "⬅ Quay lại CSVC",
-                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
-                ForeColor = Color.White,
-                BackColor = Color.FromArgb(37, 117, 212),
-                FlatStyle = FlatStyle.Flat,
-                Size = new Size(165, 38),
-                Dock = DockStyle.Right,
-                Cursor = Cursors.Hand
-            };
-            btnQuayLai.FlatAppearance.BorderSize = 0;
+            btnDong.Visible = false;
+            btnQuayLai.Visible = true;
             btnQuayLai.Click += (s, e) => khiQuayLai?.Invoke();
-
-            panelBanner.Padding = new Padding(12);
-            panelBanner.Controls.Add(btnQuayLai);
         }
 
         #endregion

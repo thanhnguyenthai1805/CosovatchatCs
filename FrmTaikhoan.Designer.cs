@@ -24,16 +24,6 @@ namespace QuanLyCoSoVatChat
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            pnlSidebar = new Panel();
-            flpMenu = new FlowLayoutPanel();
-            BtnThemTK = new Button();
-            BtnSuaTk = new Button();
-            BTnXoaTk = new Button();
-            BtnLamtrongTk = new Button();
-            pnlSidebarBottom = new Panel();
-            BtnExit = new Button();
-            pnlSidebarTop = new Panel();
-            lblBrand = new Label();
             pnlMain = new Panel();
             panel1 = new Panel();
             dgvTaikhoan = new DataGridView();
@@ -64,13 +54,14 @@ namespace QuanLyCoSoVatChat
             flpDetailButtons = new FlowLayoutPanel();
             BtnThoatTk = new Button();
             BtnLuuTk = new Button();
+            BtnLamtrongTk = new Button();
+            BTnXoaTk = new Button();
+            BtnSuaTk = new Button();
+            BtnThemTK = new Button();
             label1 = new Label();
             panel5 = new Panel();
             label9 = new Label();
-            pnlSidebar.SuspendLayout();
-            flpMenu.SuspendLayout();
-            pnlSidebarBottom.SuspendLayout();
-            pnlSidebarTop.SuspendLayout();
+            BtnExit = new Button();
             pnlMain.SuspendLayout();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvTaikhoan).BeginInit();
@@ -81,164 +72,6 @@ namespace QuanLyCoSoVatChat
             panel5.SuspendLayout();
             SuspendLayout();
             // 
-            // pnlSidebar
-            // 
-            pnlSidebar.BackColor = Color.FromArgb(20, 38, 60);
-            pnlSidebar.Controls.Add(flpMenu);
-            pnlSidebar.Controls.Add(pnlSidebarBottom);
-            pnlSidebar.Controls.Add(pnlSidebarTop);
-            pnlSidebar.Dock = DockStyle.Left;
-            pnlSidebar.Location = new Point(0, 0);
-            pnlSidebar.Name = "pnlSidebar";
-            pnlSidebar.Size = new Size(245, 740);
-            pnlSidebar.TabIndex = 0;
-            // 
-            // flpMenu
-            // 
-            flpMenu.Controls.Add(BtnThemTK);
-            flpMenu.Controls.Add(BtnSuaTk);
-            flpMenu.Controls.Add(BTnXoaTk);
-            flpMenu.Controls.Add(BtnLamtrongTk);
-            flpMenu.Dock = DockStyle.Fill;
-            flpMenu.FlowDirection = FlowDirection.TopDown;
-            flpMenu.Location = new Point(0, 84);
-            flpMenu.Name = "flpMenu";
-            flpMenu.Padding = new Padding(14, 10, 14, 10);
-            flpMenu.Size = new Size(245, 584);
-            flpMenu.TabIndex = 0;
-            flpMenu.WrapContents = false;
-            // 
-            // BtnThemTK
-            // 
-            BtnThemTK.BackColor = Color.FromArgb(20, 38, 60);
-            BtnThemTK.Cursor = Cursors.Hand;
-            BtnThemTK.FlatAppearance.BorderColor = Color.FromArgb(72, 95, 122);
-            BtnThemTK.FlatAppearance.MouseOverBackColor = Color.FromArgb(34, 58, 88);
-            BtnThemTK.FlatStyle = FlatStyle.Flat;
-            BtnThemTK.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            BtnThemTK.ForeColor = Color.White;
-            BtnThemTK.Location = new Point(14, 10);
-            BtnThemTK.Margin = new Padding(0, 0, 0, 10);
-            BtnThemTK.Name = "BtnThemTK";
-            BtnThemTK.Padding = new Padding(14, 0, 0, 0);
-            BtnThemTK.Size = new Size(215, 46);
-            BtnThemTK.TabIndex = 13;
-            BtnThemTK.Text = "➕   Thêm tài khoản";
-            BtnThemTK.TextAlign = ContentAlignment.MiddleLeft;
-            BtnThemTK.UseVisualStyleBackColor = false;
-            BtnThemTK.Click += BtnThemTK_Click;
-            // 
-            // BtnSuaTk
-            // 
-            BtnSuaTk.BackColor = Color.FromArgb(20, 38, 60);
-            BtnSuaTk.Cursor = Cursors.Hand;
-            BtnSuaTk.FlatAppearance.BorderColor = Color.FromArgb(72, 95, 122);
-            BtnSuaTk.FlatAppearance.MouseOverBackColor = Color.FromArgb(34, 58, 88);
-            BtnSuaTk.FlatStyle = FlatStyle.Flat;
-            BtnSuaTk.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            BtnSuaTk.ForeColor = Color.White;
-            BtnSuaTk.Location = new Point(14, 66);
-            BtnSuaTk.Margin = new Padding(0, 0, 0, 10);
-            BtnSuaTk.Name = "BtnSuaTk";
-            BtnSuaTk.Padding = new Padding(14, 0, 0, 0);
-            BtnSuaTk.Size = new Size(215, 46);
-            BtnSuaTk.TabIndex = 14;
-            BtnSuaTk.Text = "📝   Sửa tài khoản";
-            BtnSuaTk.TextAlign = ContentAlignment.MiddleLeft;
-            BtnSuaTk.UseVisualStyleBackColor = false;
-            BtnSuaTk.Click += BtnSuaTk_Click;
-            // 
-            // BTnXoaTk
-            // 
-            BTnXoaTk.BackColor = Color.FromArgb(20, 38, 60);
-            BTnXoaTk.Cursor = Cursors.Hand;
-            BTnXoaTk.FlatAppearance.BorderColor = Color.FromArgb(72, 95, 122);
-            BTnXoaTk.FlatAppearance.MouseOverBackColor = Color.FromArgb(34, 58, 88);
-            BTnXoaTk.FlatStyle = FlatStyle.Flat;
-            BTnXoaTk.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            BTnXoaTk.ForeColor = Color.White;
-            BTnXoaTk.Location = new Point(14, 122);
-            BTnXoaTk.Margin = new Padding(0, 0, 0, 10);
-            BTnXoaTk.Name = "BTnXoaTk";
-            BTnXoaTk.Padding = new Padding(14, 0, 0, 0);
-            BTnXoaTk.Size = new Size(215, 46);
-            BTnXoaTk.TabIndex = 15;
-            BTnXoaTk.Text = "🗑   Xóa tài khoản";
-            BTnXoaTk.TextAlign = ContentAlignment.MiddleLeft;
-            BTnXoaTk.UseVisualStyleBackColor = false;
-            BTnXoaTk.Click += BTnXoaTk_Click;
-            // 
-            // BtnLamtrongTk
-            // 
-            BtnLamtrongTk.BackColor = Color.FromArgb(20, 38, 60);
-            BtnLamtrongTk.Cursor = Cursors.Hand;
-            BtnLamtrongTk.FlatAppearance.BorderColor = Color.FromArgb(72, 95, 122);
-            BtnLamtrongTk.FlatAppearance.MouseOverBackColor = Color.FromArgb(34, 58, 88);
-            BtnLamtrongTk.FlatStyle = FlatStyle.Flat;
-            BtnLamtrongTk.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            BtnLamtrongTk.ForeColor = Color.White;
-            BtnLamtrongTk.Location = new Point(14, 178);
-            BtnLamtrongTk.Margin = new Padding(0, 0, 0, 10);
-            BtnLamtrongTk.Name = "BtnLamtrongTk";
-            BtnLamtrongTk.Padding = new Padding(14, 0, 0, 0);
-            BtnLamtrongTk.Size = new Size(215, 46);
-            BtnLamtrongTk.TabIndex = 16;
-            BtnLamtrongTk.Text = "🔄   Làm trống";
-            BtnLamtrongTk.TextAlign = ContentAlignment.MiddleLeft;
-            BtnLamtrongTk.UseVisualStyleBackColor = false;
-            BtnLamtrongTk.Click += BtnLamtrongTk_Click;
-            // 
-            // pnlSidebarBottom
-            // 
-            pnlSidebarBottom.Controls.Add(BtnExit);
-            pnlSidebarBottom.Dock = DockStyle.Bottom;
-            pnlSidebarBottom.Location = new Point(0, 668);
-            pnlSidebarBottom.Name = "pnlSidebarBottom";
-            pnlSidebarBottom.Padding = new Padding(14, 10, 14, 14);
-            pnlSidebarBottom.Size = new Size(245, 72);
-            pnlSidebarBottom.TabIndex = 1;
-            // 
-            // BtnExit
-            // 
-            BtnExit.BackColor = Color.FromArgb(20, 38, 60);
-            BtnExit.Cursor = Cursors.Hand;
-            BtnExit.Dock = DockStyle.Fill;
-            BtnExit.FlatAppearance.BorderColor = Color.FromArgb(72, 95, 122);
-            BtnExit.FlatAppearance.MouseOverBackColor = Color.FromArgb(185, 28, 28);
-            BtnExit.FlatStyle = FlatStyle.Flat;
-            BtnExit.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            BtnExit.ForeColor = Color.White;
-            BtnExit.Location = new Point(14, 10);
-            BtnExit.Margin = new Padding(0);
-            BtnExit.Name = "BtnExit";
-            BtnExit.Size = new Size(217, 48);
-            BtnExit.TabIndex = 19;
-            BtnExit.Text = "⬅   Trở về";
-            BtnExit.UseVisualStyleBackColor = false;
-            BtnExit.Click += BtnExit_Click;
-            // 
-            // pnlSidebarTop
-            // 
-            pnlSidebarTop.Controls.Add(lblBrand);
-            pnlSidebarTop.Dock = DockStyle.Top;
-            pnlSidebarTop.Location = new Point(0, 0);
-            pnlSidebarTop.Name = "pnlSidebarTop";
-            pnlSidebarTop.Padding = new Padding(12, 20, 12, 10);
-            pnlSidebarTop.Size = new Size(245, 84);
-            pnlSidebarTop.TabIndex = 2;
-            // 
-            // lblBrand
-            // 
-            lblBrand.Dock = DockStyle.Fill;
-            lblBrand.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblBrand.ForeColor = Color.White;
-            lblBrand.Location = new Point(12, 20);
-            lblBrand.Name = "lblBrand";
-            lblBrand.Size = new Size(221, 54);
-            lblBrand.TabIndex = 0;
-            lblBrand.Text = "TÀI KHOẢN";
-            lblBrand.TextAlign = ContentAlignment.MiddleCenter;
-            // 
             // pnlMain
             // 
             pnlMain.BackColor = Color.FromArgb(238, 242, 247);
@@ -246,11 +79,11 @@ namespace QuanLyCoSoVatChat
             pnlMain.Controls.Add(panel2);
             pnlMain.Controls.Add(panel5);
             pnlMain.Dock = DockStyle.Fill;
-            pnlMain.Location = new Point(245, 0);
+            pnlMain.Location = new Point(0, 0);
             pnlMain.Name = "pnlMain";
             pnlMain.Padding = new Padding(18, 14, 18, 14);
-            pnlMain.Size = new Size(1142, 740);
-            pnlMain.TabIndex = 1;
+            pnlMain.Size = new Size(1368, 829);
+            pnlMain.TabIndex = 0;
             // 
             // panel1
             // 
@@ -261,7 +94,7 @@ namespace QuanLyCoSoVatChat
             panel1.Location = new Point(18, 86);
             panel1.Name = "panel1";
             panel1.Padding = new Padding(0, 10, 0, 0);
-            panel1.Size = new Size(1106, 335);
+            panel1.Size = new Size(1332, 424);
             panel1.TabIndex = 0;
             // 
             // dgvTaikhoan
@@ -307,7 +140,7 @@ namespace QuanLyCoSoVatChat
             dgvTaikhoan.RowHeadersWidth = 51;
             dgvTaikhoan.RowTemplate.Height = 34;
             dgvTaikhoan.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvTaikhoan.Size = new Size(1104, 323);
+            dgvTaikhoan.Size = new Size(1330, 412);
             dgvTaikhoan.TabIndex = 0;
             dgvTaikhoan.CellClick += dgvTaikhoan_CellClick;
             dgvTaikhoan.CellContentClick += dgvTaikhoan_CellClick;
@@ -333,12 +166,11 @@ namespace QuanLyCoSoVatChat
             // colGmail
             // 
             colGmail.DataPropertyName = "gmail";
-            colGmail.FillWeight = 135F;
+            colGmail.FillWeight = 120F;
             colGmail.HeaderText = "Gmail";
             colGmail.MinimumWidth = 6;
             colGmail.Name = "colGmail";
             colGmail.ReadOnly = true;
-            colGmail.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // colMatkhau
             // 
@@ -375,10 +207,10 @@ namespace QuanLyCoSoVatChat
             panel2.Controls.Add(flpDetailButtons);
             panel2.Controls.Add(label1);
             panel2.Dock = DockStyle.Bottom;
-            panel2.Location = new Point(18, 421);
+            panel2.Location = new Point(18, 510);
             panel2.Name = "panel2";
             panel2.Padding = new Padding(18, 10, 18, 12);
-            panel2.Size = new Size(1106, 305);
+            panel2.Size = new Size(1332, 305);
             panel2.TabIndex = 1;
             // 
             // tlpInputs
@@ -409,7 +241,7 @@ namespace QuanLyCoSoVatChat
             tlpInputs.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
             tlpInputs.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
             tlpInputs.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
-            tlpInputs.Size = new Size(1068, 205);
+            tlpInputs.Size = new Size(1294, 201);
             tlpInputs.TabIndex = 1;
             // 
             // label2
@@ -418,7 +250,7 @@ namespace QuanLyCoSoVatChat
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             label2.ForeColor = Color.FromArgb(30, 41, 59);
-            label2.Location = new Point(3, 14);
+            label2.Location = new Point(3, 13);
             label2.Name = "label2";
             label2.Size = new Size(115, 23);
             label2.TabIndex = 0;
@@ -432,7 +264,8 @@ namespace QuanLyCoSoVatChat
             txtMataikhoan.Location = new Point(138, 8);
             txtMataikhoan.Margin = new Padding(3, 8, 28, 8);
             txtMataikhoan.Name = "txtMataikhoan";
-            txtMataikhoan.Size = new Size(383, 30);
+            txtMataikhoan.ReadOnly = true;
+            txtMataikhoan.Size = new Size(496, 30);
             txtMataikhoan.TabIndex = 6;
             // 
             // label3
@@ -441,7 +274,7 @@ namespace QuanLyCoSoVatChat
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             label3.ForeColor = Color.FromArgb(30, 41, 59);
-            label3.Location = new Point(3, 65);
+            label3.Location = new Point(3, 63);
             label3.Name = "label3";
             label3.Size = new Size(128, 23);
             label3.TabIndex = 1;
@@ -451,10 +284,10 @@ namespace QuanLyCoSoVatChat
             // 
             txtTendangnhap.Dock = DockStyle.Fill;
             txtTendangnhap.Font = new Font("Segoe UI", 10F);
-            txtTendangnhap.Location = new Point(138, 59);
+            txtTendangnhap.Location = new Point(138, 58);
             txtTendangnhap.Margin = new Padding(3, 8, 28, 8);
             txtTendangnhap.Name = "txtTendangnhap";
-            txtTendangnhap.Size = new Size(383, 30);
+            txtTendangnhap.Size = new Size(496, 30);
             txtTendangnhap.TabIndex = 8;
             txtTendangnhap.TextChanged += txtTendangnhap_TextChanged;
             // 
@@ -464,7 +297,7 @@ namespace QuanLyCoSoVatChat
             lblGmail.AutoSize = true;
             lblGmail.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblGmail.ForeColor = Color.FromArgb(30, 41, 59);
-            lblGmail.Location = new Point(3, 116);
+            lblGmail.Location = new Point(3, 113);
             lblGmail.Name = "lblGmail";
             lblGmail.Size = new Size(57, 23);
             lblGmail.TabIndex = 22;
@@ -474,11 +307,11 @@ namespace QuanLyCoSoVatChat
             // 
             txtGmail.Dock = DockStyle.Fill;
             txtGmail.Font = new Font("Segoe UI", 10F);
-            txtGmail.Location = new Point(138, 110);
+            txtGmail.Location = new Point(138, 108);
             txtGmail.Margin = new Padding(3, 8, 28, 8);
             txtGmail.Name = "txtGmail";
             txtGmail.PlaceholderText = "Ví dụ: nguyenvana@gmail.com";
-            txtGmail.Size = new Size(383, 30);
+            txtGmail.Size = new Size(496, 30);
             txtGmail.TabIndex = 9;
             // 
             // label4
@@ -487,7 +320,7 @@ namespace QuanLyCoSoVatChat
             label4.AutoSize = true;
             label4.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             label4.ForeColor = Color.FromArgb(30, 41, 59);
-            label4.Location = new Point(3, 167);
+            label4.Location = new Point(3, 164);
             label4.Name = "label4";
             label4.Size = new Size(86, 23);
             label4.TabIndex = 2;
@@ -497,10 +330,10 @@ namespace QuanLyCoSoVatChat
             // 
             txtMatkhau.Dock = DockStyle.Fill;
             txtMatkhau.Font = new Font("Segoe UI", 10F);
-            txtMatkhau.Location = new Point(138, 161);
+            txtMatkhau.Location = new Point(138, 158);
             txtMatkhau.Margin = new Padding(3, 8, 28, 8);
             txtMatkhau.Name = "txtMatkhau";
-            txtMatkhau.Size = new Size(383, 30);
+            txtMatkhau.Size = new Size(496, 30);
             txtMatkhau.TabIndex = 10;
             // 
             // label6
@@ -509,7 +342,7 @@ namespace QuanLyCoSoVatChat
             label6.AutoSize = true;
             label6.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             label6.ForeColor = Color.FromArgb(30, 41, 59);
-            label6.Location = new Point(552, 14);
+            label6.Location = new Point(665, 13);
             label6.Name = "label6";
             label6.Size = new Size(63, 23);
             label6.TabIndex = 4;
@@ -521,10 +354,10 @@ namespace QuanLyCoSoVatChat
             cboVaitro.DropDownStyle = ComboBoxStyle.DropDownList;
             cboVaitro.Font = new Font("Segoe UI", 10F);
             cboVaitro.FormattingEnabled = true;
-            cboVaitro.Location = new Point(657, 8);
+            cboVaitro.Location = new Point(770, 8);
             cboVaitro.Margin = new Padding(3, 8, 3, 8);
             cboVaitro.Name = "cboVaitro";
-            cboVaitro.Size = new Size(408, 31);
+            cboVaitro.Size = new Size(521, 31);
             cboVaitro.TabIndex = 12;
             // 
             // label7
@@ -533,7 +366,7 @@ namespace QuanLyCoSoVatChat
             label7.AutoSize = true;
             label7.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             label7.ForeColor = Color.FromArgb(30, 41, 59);
-            label7.Location = new Point(552, 65);
+            label7.Location = new Point(665, 63);
             label7.Name = "label7";
             label7.Size = new Size(83, 23);
             label7.TabIndex = 5;
@@ -544,10 +377,11 @@ namespace QuanLyCoSoVatChat
             txtNgaytao.BackColor = Color.FromArgb(241, 245, 249);
             txtNgaytao.Dock = DockStyle.Fill;
             txtNgaytao.Font = new Font("Segoe UI", 10F);
-            txtNgaytao.Location = new Point(657, 59);
+            txtNgaytao.Location = new Point(770, 58);
             txtNgaytao.Margin = new Padding(3, 8, 3, 8);
             txtNgaytao.Name = "txtNgaytao";
-            txtNgaytao.Size = new Size(408, 30);
+            txtNgaytao.ReadOnly = true;
+            txtNgaytao.Size = new Size(521, 30);
             txtNgaytao.TabIndex = 7;
             // 
             // pnlPasswordNotes
@@ -557,11 +391,11 @@ namespace QuanLyCoSoVatChat
             pnlPasswordNotes.Controls.Add(label10);
             pnlPasswordNotes.Controls.Add(label11);
             pnlPasswordNotes.Dock = DockStyle.Fill;
-            pnlPasswordNotes.Location = new Point(552, 110);
+            pnlPasswordNotes.Location = new Point(665, 108);
             pnlPasswordNotes.Margin = new Padding(3, 8, 3, 4);
             pnlPasswordNotes.Name = "pnlPasswordNotes";
             tlpInputs.SetRowSpan(pnlPasswordNotes, 2);
-            pnlPasswordNotes.Size = new Size(513, 91);
+            pnlPasswordNotes.Size = new Size(626, 89);
             pnlPasswordNotes.TabIndex = 13;
             // 
             // label5
@@ -602,12 +436,16 @@ namespace QuanLyCoSoVatChat
             // 
             flpDetailButtons.Controls.Add(BtnThoatTk);
             flpDetailButtons.Controls.Add(BtnLuuTk);
+            flpDetailButtons.Controls.Add(BtnLamtrongTk);
+            flpDetailButtons.Controls.Add(BTnXoaTk);
+            flpDetailButtons.Controls.Add(BtnSuaTk);
+            flpDetailButtons.Controls.Add(BtnThemTK);
             flpDetailButtons.Dock = DockStyle.Bottom;
             flpDetailButtons.FlowDirection = FlowDirection.RightToLeft;
-            flpDetailButtons.Location = new Point(18, 247);
+            flpDetailButtons.Location = new Point(18, 243);
             flpDetailButtons.Name = "flpDetailButtons";
             flpDetailButtons.Padding = new Padding(0, 6, 0, 0);
-            flpDetailButtons.Size = new Size(1068, 44);
+            flpDetailButtons.Size = new Size(1294, 48);
             flpDetailButtons.TabIndex = 2;
             // 
             // BtnThoatTk
@@ -618,7 +456,7 @@ namespace QuanLyCoSoVatChat
             BtnThoatTk.FlatStyle = FlatStyle.Flat;
             BtnThoatTk.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             BtnThoatTk.ForeColor = Color.White;
-            BtnThoatTk.Location = new Point(966, 6);
+            BtnThoatTk.Location = new Point(1192, 6);
             BtnThoatTk.Margin = new Padding(10, 0, 0, 0);
             BtnThoatTk.Name = "BtnThoatTk";
             BtnThoatTk.Size = new Size(102, 36);
@@ -635,7 +473,7 @@ namespace QuanLyCoSoVatChat
             BtnLuuTk.FlatStyle = FlatStyle.Flat;
             BtnLuuTk.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             BtnLuuTk.ForeColor = Color.White;
-            BtnLuuTk.Location = new Point(854, 6);
+            BtnLuuTk.Location = new Point(1080, 6);
             BtnLuuTk.Margin = new Padding(10, 0, 0, 0);
             BtnLuuTk.Name = "BtnLuuTk";
             BtnLuuTk.Size = new Size(102, 36);
@@ -644,6 +482,74 @@ namespace QuanLyCoSoVatChat
             BtnLuuTk.UseVisualStyleBackColor = false;
             BtnLuuTk.Click += BtnLuuTk_Click;
             // 
+            // BtnLamtrongTk
+            // 
+            BtnLamtrongTk.BackColor = Color.FromArgb(71, 85, 105);
+            BtnLamtrongTk.Cursor = Cursors.Hand;
+            BtnLamtrongTk.FlatAppearance.BorderSize = 0;
+            BtnLamtrongTk.FlatStyle = FlatStyle.Flat;
+            BtnLamtrongTk.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            BtnLamtrongTk.ForeColor = Color.White;
+            BtnLamtrongTk.Location = new Point(940, 6);
+            BtnLamtrongTk.Margin = new Padding(10, 0, 0, 0);
+            BtnLamtrongTk.Name = "BtnLamtrongTk";
+            BtnLamtrongTk.Size = new Size(130, 36);
+            BtnLamtrongTk.TabIndex = 16;
+            BtnLamtrongTk.Text = "🔄   Làm trống";
+            BtnLamtrongTk.UseVisualStyleBackColor = false;
+            BtnLamtrongTk.Click += BtnLamtrongTk_Click;
+            // 
+            // BTnXoaTk
+            // 
+            BTnXoaTk.BackColor = Color.FromArgb(20, 38, 60);
+            BTnXoaTk.Cursor = Cursors.Hand;
+            BTnXoaTk.FlatAppearance.BorderSize = 0;
+            BTnXoaTk.FlatStyle = FlatStyle.Flat;
+            BTnXoaTk.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            BTnXoaTk.ForeColor = Color.White;
+            BTnXoaTk.Location = new Point(775, 6);
+            BTnXoaTk.Margin = new Padding(10, 0, 0, 0);
+            BTnXoaTk.Name = "BTnXoaTk";
+            BTnXoaTk.Size = new Size(155, 36);
+            BTnXoaTk.TabIndex = 15;
+            BTnXoaTk.Text = "🗑   Xóa tài khoản";
+            BTnXoaTk.UseVisualStyleBackColor = false;
+            BTnXoaTk.Click += BTnXoaTk_Click;
+            // 
+            // BtnSuaTk
+            // 
+            BtnSuaTk.BackColor = Color.FromArgb(20, 38, 60);
+            BtnSuaTk.Cursor = Cursors.Hand;
+            BtnSuaTk.FlatAppearance.BorderSize = 0;
+            BtnSuaTk.FlatStyle = FlatStyle.Flat;
+            BtnSuaTk.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            BtnSuaTk.ForeColor = Color.White;
+            BtnSuaTk.Location = new Point(610, 6);
+            BtnSuaTk.Margin = new Padding(10, 0, 0, 0);
+            BtnSuaTk.Name = "BtnSuaTk";
+            BtnSuaTk.Size = new Size(155, 36);
+            BtnSuaTk.TabIndex = 14;
+            BtnSuaTk.Text = "📝   Sửa tài khoản";
+            BtnSuaTk.UseVisualStyleBackColor = false;
+            BtnSuaTk.Click += BtnSuaTk_Click;
+            // 
+            // BtnThemTK
+            // 
+            BtnThemTK.BackColor = Color.FromArgb(20, 38, 60);
+            BtnThemTK.Cursor = Cursors.Hand;
+            BtnThemTK.FlatAppearance.BorderSize = 0;
+            BtnThemTK.FlatStyle = FlatStyle.Flat;
+            BtnThemTK.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            BtnThemTK.ForeColor = Color.White;
+            BtnThemTK.Location = new Point(435, 6);
+            BtnThemTK.Margin = new Padding(10, 0, 0, 0);
+            BtnThemTK.Name = "BtnThemTK";
+            BtnThemTK.Size = new Size(165, 36);
+            BtnThemTK.TabIndex = 13;
+            BtnThemTK.Text = "➕   Thêm tài khoản";
+            BtnThemTK.UseVisualStyleBackColor = false;
+            BtnThemTK.Click += BtnThemTK_Click;
+            // 
             // label1
             // 
             label1.Dock = DockStyle.Top;
@@ -651,7 +557,7 @@ namespace QuanLyCoSoVatChat
             label1.ForeColor = Color.FromArgb(15, 23, 42);
             label1.Location = new Point(18, 10);
             label1.Name = "label1";
-            label1.Size = new Size(1068, 32);
+            label1.Size = new Size(1294, 32);
             label1.TabIndex = 0;
             label1.Text = "Thông tin tài khoản";
             label1.TextAlign = ContentAlignment.MiddleLeft;
@@ -660,10 +566,12 @@ namespace QuanLyCoSoVatChat
             // 
             panel5.BackColor = Color.FromArgb(20, 38, 60);
             panel5.Controls.Add(label9);
+            panel5.Controls.Add(BtnExit);
             panel5.Dock = DockStyle.Top;
             panel5.Location = new Point(18, 14);
             panel5.Name = "panel5";
-            panel5.Size = new Size(1106, 72);
+            panel5.Padding = new Padding(12);
+            panel5.Size = new Size(1332, 72);
             panel5.TabIndex = 5;
             // 
             // label9
@@ -671,30 +579,42 @@ namespace QuanLyCoSoVatChat
             label9.Dock = DockStyle.Fill;
             label9.Font = new Font("Segoe UI", 18.5F, FontStyle.Bold);
             label9.ForeColor = Color.White;
-            label9.Location = new Point(0, 0);
+            label9.Location = new Point(12, 12);
             label9.Name = "label9";
-            label9.Size = new Size(1106, 72);
+            label9.Size = new Size(1143, 48);
             label9.TabIndex = 4;
             label9.Text = "QUẢN LÝ TÀI KHOẢN ĐĂNG NHẬP";
             label9.TextAlign = ContentAlignment.MiddleCenter;
             label9.Click += label9_Click;
             // 
+            // BtnExit
+            // 
+            BtnExit.BackColor = Color.FromArgb(37, 117, 212);
+            BtnExit.Cursor = Cursors.Hand;
+            BtnExit.Dock = DockStyle.Right;
+            BtnExit.FlatAppearance.BorderSize = 0;
+            BtnExit.FlatStyle = FlatStyle.Flat;
+            BtnExit.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            BtnExit.ForeColor = Color.White;
+            BtnExit.Location = new Point(1155, 12);
+            BtnExit.Name = "BtnExit";
+            BtnExit.Size = new Size(165, 48);
+            BtnExit.TabIndex = 19;
+            BtnExit.Text = "⬅ Quay lại CSVC";
+            BtnExit.UseVisualStyleBackColor = false;
+            BtnExit.Click += BtnExit_Click;
+            // 
             // FrmTaikhoan
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1387, 740);
+            ClientSize = new Size(1368, 829);
             Controls.Add(pnlMain);
-            Controls.Add(pnlSidebar);
             MinimumSize = new Size(1020, 660);
             Name = "FrmTaikhoan";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Quản lý tài khoản";
             Load += FrmTaikhoan_Load;
-            pnlSidebar.ResumeLayout(false);
-            flpMenu.ResumeLayout(false);
-            pnlSidebarBottom.ResumeLayout(false);
-            pnlSidebarTop.ResumeLayout(false);
             pnlMain.ResumeLayout(false);
             panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvTaikhoan).EndInit();
@@ -713,12 +633,6 @@ namespace QuanLyCoSoVatChat
         private void txtTendangnhap_TextChanged(object sender, EventArgs e)
         {
         }
-
-        private Panel pnlSidebar;
-        private Panel pnlSidebarTop;
-        private Label lblBrand;
-        private FlowLayoutPanel flpMenu;
-        private Panel pnlSidebarBottom;
 
         private Panel pnlMain;
         private TableLayoutPanel tlpInputs;

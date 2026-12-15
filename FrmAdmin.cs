@@ -29,6 +29,7 @@ namespace QuanLyCoSoVatChat
             vaiTro = vaitrodangnhap?.Trim() ?? "";
             tenDangNhapHienTai = tendangnhap?.Trim() ?? "";
 
+            dgvCosovatchat.AutoGenerateColumns = false;
             txtMa.ReadOnly = true;
             txtNgaynhap.ReadOnly = true;
 
@@ -72,7 +73,9 @@ namespace QuanLyCoSoVatChat
             btnTimkiem.Visible = true;
             btnLoadtable.Visible = true;
 
-            // 2. Khóa/mở các ô nhập liệu chi tiết
+            // 2. Khóa/mở các ô nhập liệu chi tiết (Mã và Ngày nhập luôn tự động sinh)
+            txtMa.ReadOnly = true;
+            txtNgaynhap.ReadOnly = true;
             txtTen.ReadOnly = !laAdmin;
             txtPhong.ReadOnly = !laAdmin;
             txtSoluong.ReadOnly = !laAdmin;
@@ -95,7 +98,7 @@ namespace QuanLyCoSoVatChat
                 label1.Text = "HỆ THỐNG TRA CỨU & BÁO HỎNG CƠ SỞ VẬT CHẤT";
                 label2.Text = "Chi tiết cơ sở vật chất (Chỉ xem)";
                 btnTrangThai.Text = "🛠   Báo hỏng / Trạng thái";
-                panel3.Height = 230; // Thu gọn chiều cao phần chi tiết vì User không có hàng nút Thêm/Sửa/Xóa
+                panel3.Height = 230;
             }
         }
 
@@ -164,6 +167,7 @@ namespace QuanLyCoSoVatChat
             if (nutDangChon != null)
                 nutDangChon.BackColor = mauMenuDangChon;
         }
+
         private void loadData()
         {
             string sql = @"
@@ -171,15 +175,15 @@ namespace QuanLyCoSoVatChat
                     c.Ma,
                     c.Ten,
                     c.MaLoai,
-                    l.TenLoai AS Loai,
+                    ISNULL(l.TenLoai, N'Chưa phân loại') AS Loai,
                     c.PhongKhuVuc,
                     c.SoLuong,
                     c.TinhTrang,
                     c.NgayNhap,
                     c.GhiChu
                 FROM CoSoVatChat c
-                INNER JOIN LoaiCoSoVatChat l
-                    ON c.MaLoai = l.MaLoai
+                LEFT JOIN LoaiCoSoVatChat l
+    ON LTRIM(RTRIM(c.MaLoai)) = LTRIM(RTRIM(l.MaLoai))
                 ORDER BY c.Ma";
 
             try
@@ -192,6 +196,7 @@ namespace QuanLyCoSoVatChat
                     {
                         var dt = new DataTable();
                         adapter.Fill(dt);
+                        dgvCosovatchat.AutoGenerateColumns = false;
                         dgvCosovatchat.DataSource = dt;
                     }
                 }
@@ -237,6 +242,7 @@ namespace QuanLyCoSoVatChat
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
         private void DongTrangCon(bool taiLaiDuLieu = true)
         {
             if (trangConHienTai != null)
@@ -308,7 +314,6 @@ namespace QuanLyCoSoVatChat
 
         private void btnTrangThai_Click(object sender, EventArgs e)
         {
-            // Dùng chung cho cả Admin và User (FrmTrangthai tự phân quyền theo vaiTro)
             var frm = new FrmTrangthai(vaiTro, tenDangNhapHienTai, maDangChon);
             MoTrangCon(frm, btnTrangThai, onBack => frm.CheDoNhung(onBack));
         }
@@ -382,12 +387,12 @@ namespace QuanLyCoSoVatChat
             txtTen.Text = row.Cells["colTen"].Value?.ToString() ?? "";
             cboLoai.Text = row.Cells["colLoai"].Value?.ToString() ?? "";
             txtPhong.Text = row.Cells["colPhong"].Value?.ToString() ?? "";
-            txtSoluong.Text = row.Cells["colSoluong"].Value?.ToString() ?? "";
+            txtSoluong.Text = row.Cells["ColSoluong"].Value?.ToString() ?? "";
             cboTinhtrang.Text = row.Cells["colTinhtrang"].Value?.ToString() ?? "";
-            txtGhichu.Text = row.Cells["colGhichu"].Value?.ToString() ?? "";
+            txtGhichu.Text = row.Cells["ColGhichu"].Value?.ToString() ?? "";
 
-            if (row.Cells["colNgaynhap"].Value != null && row.Cells["colNgaynhap"].Value != DBNull.Value)
-                txtNgaynhap.Text = Convert.ToDateTime(row.Cells["colNgaynhap"].Value).ToString("yyyy-MM-dd");
+            if (row.Cells["ColNgaynhap"].Value != null && row.Cells["ColNgaynhap"].Value != DBNull.Value)
+                txtNgaynhap.Text = Convert.ToDateTime(row.Cells["ColNgaynhap"].Value).ToString("yyyy-MM-dd");
             else
                 txtNgaynhap.Clear();
         }
@@ -397,6 +402,7 @@ namespace QuanLyCoSoVatChat
             if (!LaAdmin) return;
 
             XoaTrangForm();
+            txtMa.Text = "(Tự động tạo khi lưu)";
             txtNgaynhap.Text = DateTime.Today.ToString("yyyy-MM-dd");
             cheDoNhap = 1;
             BatTatNhapLieu(true);
@@ -559,7 +565,17 @@ namespace QuanLyCoSoVatChat
             }
         }
 
-        private void btnLamtrong_Click(object sender, EventArgs e) => XoaTrangForm();
+        private void btnLamtrong_Click(object sender, EventArgs e)
+        {
+            string giuMa = txtMa.Text;
+            string giuNgay = txtNgaynhap.Text;
+            XoaTrangForm();
+            if (cheDoNhap == 1)
+            {
+                txtMa.Text = giuMa;
+                txtNgaynhap.Text = giuNgay;
+            }
+        }
 
         private void btnThoat_Click(object sender, EventArgs e)
         {
@@ -598,10 +614,11 @@ namespace QuanLyCoSoVatChat
         private void ThucHienTimKiem()
         {
             string sql = @"
-                SELECT c.Ma, c.Ten, l.TenLoai AS Loai, c.PhongKhuVuc,
+                SELECT c.Ma, c.Ten, c.MaLoai, ISNULL(l.TenLoai, N'Chưa phân loại') AS Loai, c.PhongKhuVuc,
                        c.SoLuong, c.TinhTrang, c.NgayNhap, c.GhiChu
                 FROM CoSoVatChat c
-                INNER JOIN LoaiCoSoVatChat l ON c.MaLoai = l.MaLoai
+                LEFT JOIN LoaiCoSoVatChat l
+    ON LTRIM(RTRIM(c.MaLoai)) = LTRIM(RTRIM(l.MaLoai))
                 WHERE c.Ten LIKE @TuKhoa
                    OR l.TenLoai LIKE @TuKhoa
                    OR c.PhongKhuVuc LIKE @TuKhoa
@@ -621,10 +638,11 @@ namespace QuanLyCoSoVatChat
                         var dt = new DataTable();
                         adapter.Fill(dt);
 
+                        dgvCosovatchat.AutoGenerateColumns = false;
                         dgvCosovatchat.DataSource = dt;
 
-                        if (dgvCosovatchat.Columns.Contains("NgayNhap"))
-                            dgvCosovatchat.Columns["NgayNhap"].DefaultCellStyle.Format = "yyyy-MM-dd";
+                        if (dgvCosovatchat.Columns.Contains("ColNgaynhap"))
+                            dgvCosovatchat.Columns["ColNgaynhap"].DefaultCellStyle.Format = "yyyy-MM-dd";
 
                         if (dt.Rows.Count == 0)
                             MessageBox.Show("Không tìm thấy dữ liệu phù hợp!");

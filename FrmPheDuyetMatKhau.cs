@@ -34,49 +34,10 @@ namespace QuanLyCoSoVatChat
 
         public void CheDoNhung(Action khiQuayLai)
         {
-            // 1. Ẩn sidebar trái của form con
-            pnlSidebar.Visible = false;
-
-            // 2. Đưa 3 nút thao tác xuống dưới cùng panelDetail
-            var flpActions = new FlowLayoutPanel
-            {
-                Dock = DockStyle.Bottom,
-                FlowDirection = FlowDirection.RightToLeft,
-                Height = 46,
-                Padding = new Padding(0, 6, 0, 0)
-            };
-
-            flpActions.Controls.Add(btnTaiLai);
-            flpActions.Controls.Add(btnTuChoi);
-            flpActions.Controls.Add(btnDuyet);
-
-            foreach (Button btn in new[] { btnDuyet, btnTuChoi, btnTaiLai })
-            {
-                btn.Size = new Size(165, 36);
-                btn.Padding = new Padding(8, 0, 0, 0);
-                btn.Margin = new Padding(10, 0, 0, 0);
-            }
-
-            panelDetail.Height = 235;
-            panelDetail.Controls.Add(flpActions);
-
-            // 3. Tạo nút "Quay lại CSVC" ở góc phải tiêu đề
-            var btnQuayLai = new Button
-            {
-                Text = "⬅ Quay lại CSVC",
-                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
-                ForeColor = Color.White,
-                BackColor = Color.FromArgb(37, 117, 212),
-                FlatStyle = FlatStyle.Flat,
-                Size = new Size(165, 38),
-                Dock = DockStyle.Right,
-                Cursor = Cursors.Hand
-            };
-            btnQuayLai.FlatAppearance.BorderSize = 0;
-            btnQuayLai.Click += (s, e) => khiQuayLai?.Invoke();
-
-            panelBanner.Padding = new Padding(12);
-            panelBanner.Controls.Add(btnQuayLai);
+            // Gắn sự kiện cho nút Đóng có sẵn ở thanh nút dưới cùng để quay lại CSVC
+            btnDong.Text = "⬅ Quay lại CSVC";
+            btnDong.Click -= btnDong_Click;
+            btnDong.Click += (s, e) => khiQuayLai?.Invoke();
         }
 
         #endregion
@@ -105,7 +66,9 @@ namespace QuanLyCoSoVatChat
                     }
                 }
 
-                dgvYeuCau.Columns["colNgayYC"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
+                if (dgvYeuCau.Columns.Contains("colNgayYC"))
+                    dgvYeuCau.Columns["colNgayYC"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
+
                 int soChoDuyet = ToMauDanhSach();
 
                 lblBanner.Text = soChoDuyet > 0
@@ -113,17 +76,7 @@ namespace QuanLyCoSoVatChat
                     : "QUẢN LÝ PHÊ DUYỆT QUÊN MẬT KHẨU";
 
                 DatLaiForm();
-
-                // Tự động chọn yêu cầu 'Chờ duyệt' đầu tiên nếu có
-                if (dgvYeuCau.Rows.Count > 0 &&
-                    (dgvYeuCau.Rows[0].Cells["colTrangThai"].Value?.ToString() ?? "") == "Chờ duyệt")
-                {
-                    ChonDong(0);
-                }
-                else
-                {
-                    CapNhatTrangThaiGiaoDien();
-                }
+                CapNhatTrangThaiGiaoDien();
             }
             catch (Exception ex)
             {

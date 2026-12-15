@@ -17,10 +17,10 @@ namespace QuanLyCoSoVatChat
         {
             InitializeComponent();
 
-            vaiTroDangNhap = vaitro;
-            tenDangNhapHienTai = tendangnhap;
+            vaiTroDangNhap = vaitro?.Trim() ?? "";
+            tenDangNhapHienTai = tendangnhap?.Trim() ?? "";
 
-            if (vaiTroDangNhap != "Admin")
+            if (!string.Equals(vaiTroDangNhap, "Admin", StringComparison.OrdinalIgnoreCase))
             {
                 MessageBox.Show("Bạn không có quyền truy cập!");
                 this.Load += (s, e) => this.Close();
@@ -43,6 +43,7 @@ namespace QuanLyCoSoVatChat
             txtMataikhoan.UseSystemPasswordChar = false;
             txtMatkhau.UseSystemPasswordChar = false;
 
+            dgvTaikhoan.AutoGenerateColumns = false;
             dgvTaikhoan.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvTaikhoan.MultiSelect = false;
             dgvTaikhoan.ReadOnly = true;
@@ -55,42 +56,9 @@ namespace QuanLyCoSoVatChat
 
         public void CheDoNhung(Action khiQuayLai)
         {
-            // 1. Ẩn sidebar trái của form con
-            pnlSidebar.Visible = false;
-
-            // 2. Đưa 4 nút chức năng xuống thanh nút flpDetailButtons (bên cạnh Lưu, Hủy)
-            flpDetailButtons.Controls.Add(BtnLamtrongTk);
-            flpDetailButtons.Controls.Add(BTnXoaTk);
-            flpDetailButtons.Controls.Add(BtnSuaTk);
-            flpDetailButtons.Controls.Add(BtnThemTK);
-
-            foreach (Button btn in new[] { BtnThemTK, BtnSuaTk, BTnXoaTk, BtnLamtrongTk })
-            {
-                btn.Height = 36;
-                btn.AutoSize = true;
-                btn.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-                btn.MinimumSize = new Size(125, 36);
-                btn.Padding = new Padding(10, 0, 12, 0);
-                btn.Margin = new Padding(10, 0, 0, 0);
-            }
-
-            // 3. Tạo nút "Quay lại CSVC" ở góc trên bên phải tiêu đề
-            var btnQuayLai = new Button
-            {
-                Text = "⬅ Quay lại CSVC",
-                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
-                ForeColor = Color.White,
-                BackColor = Color.FromArgb(37, 117, 212),
-                FlatStyle = FlatStyle.Flat,
-                Size = new Size(165, 38),
-                Dock = DockStyle.Right,
-                Cursor = Cursors.Hand
-            };
-            btnQuayLai.FlatAppearance.BorderSize = 0;
-            btnQuayLai.Click += (s, e) => khiQuayLai?.Invoke();
-
-            panel5.Padding = new Padding(12);
-            panel5.Controls.Add(btnQuayLai);
+            BtnExit.Text = "⬅ Quay lại CSVC";
+            BtnExit.Click -= BtnExit_Click;
+            BtnExit.Click += (s, e) => khiQuayLai?.Invoke();
         }
 
         #endregion
@@ -144,8 +112,15 @@ namespace QuanLyCoSoVatChat
 
         private void LoadDanhSachTaiKhoan()
         {
+            // Alias chữ thường khớp với DataPropertyName trong FrmTaikhoan.Designer.cs
             string sql = @"
-                SELECT MaTaiKhoan, TenDangNhap, Gmail, MatKhau, VaiTro, NgayTao
+                SELECT
+                    MaTaiKhoan AS mataikhoan,
+                    TenDangNhap AS tendangnhap,
+                    Gmail AS gmail,
+                    MatKhau AS matkhau,
+                    VaiTro AS vaitro,
+                    NgayTao AS ngaytao
                 FROM TaiKhoan
                 ORDER BY MaTaiKhoan ASC";
 
@@ -165,7 +140,9 @@ namespace QuanLyCoSoVatChat
                     }
                 }
 
-                dgvTaikhoan.Columns["colNgayTao"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
+                if (dgvTaikhoan.Columns.Contains("colNgaytao"))
+                    dgvTaikhoan.Columns["colNgaytao"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
+
                 dgvTaikhoan.ClearSelection();
                 dgvTaikhoan.CurrentCell = null;
             }
@@ -180,16 +157,16 @@ namespace QuanLyCoSoVatChat
             if (e.RowIndex < 0) return;
 
             DataGridViewRow row = dgvTaikhoan.Rows[e.RowIndex];
-            maTaiKhoanChon = row.Cells["colMaTaiKhoan"].Value?.ToString() ?? "";
+            maTaiKhoanChon = row.Cells["colMataikhoan"].Value?.ToString() ?? "";
 
             txtMataikhoan.Text = maTaiKhoanChon;
-            txtTendangnhap.Text = row.Cells["colTenDangNhap"].Value?.ToString() ?? "";
+            txtTendangnhap.Text = row.Cells["colTendangnhap"].Value?.ToString() ?? "";
             txtGmail.Text = row.Cells["colGmail"].Value?.ToString() ?? "";
-            txtMatkhau.Text = row.Cells["colMatKhau"].Value?.ToString() ?? "";
-            cboVaitro.Text = row.Cells["colVaiTro"].Value?.ToString() ?? "";
+            txtMatkhau.Text = row.Cells["colMatkhau"].Value?.ToString() ?? "";
+            cboVaitro.Text = row.Cells["colVaitro"].Value?.ToString() ?? "";
 
-            if (row.Cells["colNgayTao"].Value != null && row.Cells["colNgayTao"].Value != DBNull.Value)
-                txtNgaytao.Text = Convert.ToDateTime(row.Cells["colNgayTao"].Value).ToString("dd/MM/yyyy HH:mm");
+            if (row.Cells["colNgaytao"].Value != null && row.Cells["colNgaytao"].Value != DBNull.Value)
+                txtNgaytao.Text = Convert.ToDateTime(row.Cells["colNgaytao"].Value).ToString("dd/MM/yyyy HH:mm");
             else
                 txtNgaytao.Clear();
         }
@@ -204,6 +181,7 @@ namespace QuanLyCoSoVatChat
         private void BtnThemTK_Click(object sender, EventArgs e)
         {
             XoaTrangForm();
+            txtMataikhoan.Text = "(Tự động tạo)";
             cheDoNhap = 1;
             BatTatNhapLieu(true);
             txtTendangnhap.Focus();
@@ -231,7 +209,7 @@ namespace QuanLyCoSoVatChat
                 return;
             }
 
-            if (txtTendangnhap.Text == tenDangNhapHienTai)
+            if (string.Equals(txtTendangnhap.Text.Trim(), tenDangNhapHienTai, StringComparison.OrdinalIgnoreCase))
             {
                 MessageBox.Show("Không thể xóa tài khoản đang đăng nhập!");
                 return;
@@ -333,7 +311,12 @@ namespace QuanLyCoSoVatChat
             }
         }
 
-        private void BtnLamtrongTk_Click(object sender, EventArgs e) => XoaTrangForm();
+        private void BtnLamtrongTk_Click(object sender, EventArgs e)
+        {
+            string giuMa = txtMataikhoan.Text;
+            XoaTrangForm();
+            if (cheDoNhap == 1) txtMataikhoan.Text = giuMa;
+        }
 
         private void BtnThoatTk_Click(object sender, EventArgs e) => DatLaiTrangThaiXem();
 
