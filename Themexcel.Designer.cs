@@ -16,7 +16,56 @@ namespace QuanLyCoSoVatChat
             }
             base.Dispose(disposing);
         }
+        private bool laCheDoNhung = false;
+        public void CheDoNhung(Action khiQuayLai)
+        {
+            laCheDoNhung = true;
 
+            // 1. Ẩn thanh sidebar trái của Themexcel vì FrmAdmin đã có sidebar rồi
+            pnlSidebar.Visible = false;
+
+            // 2. Tạo thanh nút thao tác đặt ở dưới cùng của panel4 (khối Thống kê kết quả)
+            FlowLayoutPanel flpActions = new FlowLayoutPanel();
+            flpActions.Dock = DockStyle.Bottom;
+            flpActions.FlowDirection = FlowDirection.RightToLeft;
+            flpActions.Height = 46;
+            flpActions.Padding = new Padding(0, 6, 0, 0);
+
+            // Đưa các nút từ menu trái xuống thanh nút này
+            flpActions.Controls.Add(btnLuuExcel);
+            flpActions.Controls.Add(btnchonFile);
+            flpActions.Controls.Add(btnLuusua);
+            flpActions.Controls.Add(btnSuaexcel);
+
+            foreach (Button btn in new[] { btnSuaexcel, btnLuusua, btnchonFile, btnLuuExcel })
+            {
+                btn.Height = 36;
+                btn.AutoSize = true;
+                btn.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+                btn.MinimumSize = new Size(145, 36);
+                btn.Padding = new Padding(12, 0, 14, 0);
+                btn.Margin = new Padding(10, 0, 0, 0);
+            }
+
+            // Tăng chiều cao panel4 từ 120 lên 165 để chứa vừa thanh nút mới
+            panel4.Height = 165;
+            panel4.Controls.Add(flpActions);
+
+            // 3. Tạo nút "Quay lại CSVC" đặt ở góc trên bên phải tiêu đề
+            Button btnQuayLai = new Button();
+            btnQuayLai.Text = "⬅ Quay lại CSVC";
+            btnQuayLai.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnQuayLai.ForeColor = Color.White;
+            btnQuayLai.BackColor = Color.FromArgb(37, 117, 212);
+            btnQuayLai.FlatStyle = FlatStyle.Flat;
+            btnQuayLai.FlatAppearance.BorderSize = 0;
+            btnQuayLai.Size = new Size(165, 38);
+            btnQuayLai.Dock = DockStyle.Right;
+            btnQuayLai.Cursor = Cursors.Hand;
+            btnQuayLai.Click += (s, e) => khiQuayLai?.Invoke();
+
+            panel1.Controls.Add(btnQuayLai);
+        }
         #region Windows Form Designer generated code
 
         private void InitializeComponent()

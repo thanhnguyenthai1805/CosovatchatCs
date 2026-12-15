@@ -1,12 +1,10 @@
 ﻿using System;
-using System.Data;
 using System.Drawing;
 using System.Windows.Forms;
-using Microsoft.Data.SqlClient;
 
 namespace QuanLyCoSoVatChat
 {
-    partial class Form1
+    partial class FrmAdmin
     {
         private System.ComponentModel.IContainer components = null;
 
@@ -19,94 +17,16 @@ namespace QuanLyCoSoVatChat
             base.Dispose(disposing);
         }
 
-        private void loadData()
-        {
-            string sql = @"
-        SELECT
-            c.Ma,
-            c.Ten,
-            c.MaLoai,
-            l.TenLoai AS Loai,
-            c.PhongKhuVuc,
-            c.SoLuong,
-            c.TinhTrang,
-            c.NgayNhap,
-            c.GhiChu
-        FROM CoSoVatChat c
-        INNER JOIN LoaiCoSoVatChat l
-            ON c.MaLoai = l.MaLoai
-        ORDER BY c.Ma";
-
-            try
-            {
-                using (SqlConnection conn = DatabaseConnection.GetConnection())
-                {
-                    SqlDataAdapter adapter = new SqlDataAdapter(sql, conn);
-                    DataTable dt = new DataTable();
-                    adapter.Fill(dt);
-                    dgvCosovatchat.DataSource = dt;
-                }
-                if (dgvCosovatchat.Columns.Contains("MaLoai"))
-                {
-                    dgvCosovatchat.Columns["MaLoai"].Visible = false;
-                }
-
-                if (dgvCosovatchat.Columns.Contains("NgayNhap"))
-                {
-                    dgvCosovatchat.Columns["NgayNhap"]
-                        .DefaultCellStyle.Format = "yyyy-MM-dd";
-                }
-
-                dgvCosovatchat.ClearSelection();
-                dgvCosovatchat.CurrentCell = null;
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi tải dữ liệu: " + ex.Message);
-            }
-
-            dgvCosovatchat.ClearSelection();
-            dgvCosovatchat.CurrentCell = null;
-            if (dgvCosovatchat.Columns.Contains("colNgaynhap"))
-            {
-                dgvCosovatchat.Columns["colNgaynhap"].DefaultCellStyle.Format = "yyyy-MM-dd";
-            }
-        }
-
-        private void loadLoai()
-        {
-            string sql = @"select maloai,tenloai from loaicosovatchat order by maloai asc";
-            using (SqlConnection conn = DatabaseConnection.GetConnection())
-            {
-                if (conn.State == ConnectionState.Closed)
-                {
-                    conn.Open();
-                    SqlDataAdapter adapter = new SqlDataAdapter(sql, conn);
-                    DataTable dt = new DataTable();
-                    adapter.Fill(dt);
-
-                    cboLoai.DataSource = dt;
-                    cboLoai.DisplayMember = "TenLoai";
-                    cboLoai.ValueMember = "MaLoai";
-                    cboLoai.SelectedIndex = -1;
-                }
-            }
-        }
-
         #region Windows Form Designer generated code
 
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             pnlSidebar = new Panel();
             flpMenu = new FlowLayoutPanel();
             btnDanhSach = new Button();
-            btnThem = new Button();
-            btnCapnhat = new Button();
-            btnXoa = new Button();
             btnThemloai = new Button();
             btnTrangThai = new Button();
             btnNhapexcel = new Button();
@@ -118,6 +38,9 @@ namespace QuanLyCoSoVatChat
             pnlSidebarTop = new Panel();
             lblBrandIcon = new Label();
             lblBrand = new Label();
+            btnThem = new Button();
+            btnCapnhat = new Button();
+            btnXoa = new Button();
             pnlMain = new Panel();
             panel2 = new Panel();
             dgvCosovatchat = new DataGridView();
@@ -147,11 +70,11 @@ namespace QuanLyCoSoVatChat
             txtNgaynhap = new TextBox();
             label3 = new Label();
             txtGhichu = new TextBox();
+            label2 = new Label();
             flpDetailButtons = new FlowLayoutPanel();
             btnThoat = new Button();
             btnLuu = new Button();
             btnLamtrong = new Button();
-            label2 = new Label();
             pnlSearch = new Panel();
             tlpSearch = new TableLayoutPanel();
             txtTimkiem = new TextBox();
@@ -160,14 +83,6 @@ namespace QuanLyCoSoVatChat
             panel1 = new Panel();
             label1 = new Label();
             label12 = new Label();
-            label10 = new Label();
-            label11 = new Label();
-            contextMenuStrip1 = new ContextMenuStrip(components);
-            notifyIcon1 = new NotifyIcon(components);
-            notifyIcon2 = new NotifyIcon(components);
-            notifyIcon3 = new NotifyIcon(components);
-            imageList1 = new ImageList(components);
-            sqlDataAdapter1 = new SqlDataAdapter();
             pnlSidebar.SuspendLayout();
             flpMenu.SuspendLayout();
             pnlSidebarBottom.SuspendLayout();
@@ -192,15 +107,12 @@ namespace QuanLyCoSoVatChat
             pnlSidebar.Dock = DockStyle.Left;
             pnlSidebar.Location = new Point(0, 0);
             pnlSidebar.Name = "pnlSidebar";
-            pnlSidebar.Size = new Size(245, 820);
+            pnlSidebar.Size = new Size(245, 829);
             pnlSidebar.TabIndex = 0;
             // 
             // flpMenu
             // 
             flpMenu.Controls.Add(btnDanhSach);
-            flpMenu.Controls.Add(btnThem);
-            flpMenu.Controls.Add(btnCapnhat);
-            flpMenu.Controls.Add(btnXoa);
             flpMenu.Controls.Add(btnThemloai);
             flpMenu.Controls.Add(btnTrangThai);
             flpMenu.Controls.Add(btnNhapexcel);
@@ -212,7 +124,7 @@ namespace QuanLyCoSoVatChat
             flpMenu.Location = new Point(0, 132);
             flpMenu.Name = "flpMenu";
             flpMenu.Padding = new Padding(14, 10, 14, 10);
-            flpMenu.Size = new Size(245, 616);
+            flpMenu.Size = new Size(245, 625);
             flpMenu.TabIndex = 0;
             flpMenu.WrapContents = false;
             flpMenu.Paint += flpMenu_Paint;
@@ -237,66 +149,6 @@ namespace QuanLyCoSoVatChat
             btnDanhSach.UseVisualStyleBackColor = false;
             btnDanhSach.Click += btnLoadtable_Click;
             // 
-            // btnThem
-            // 
-            btnThem.BackColor = Color.FromArgb(20, 38, 60);
-            btnThem.Cursor = Cursors.Hand;
-            btnThem.FlatAppearance.BorderColor = Color.FromArgb(72, 95, 122);
-            btnThem.FlatAppearance.MouseOverBackColor = Color.FromArgb(34, 58, 88);
-            btnThem.FlatStyle = FlatStyle.Flat;
-            btnThem.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            btnThem.ForeColor = Color.White;
-            btnThem.Location = new Point(14, 66);
-            btnThem.Margin = new Padding(0, 0, 0, 10);
-            btnThem.Name = "btnThem";
-            btnThem.Padding = new Padding(14, 0, 0, 0);
-            btnThem.Size = new Size(228, 46);
-            btnThem.TabIndex = 1;
-            btnThem.Text = "➕   Thêm mới";
-            btnThem.TextAlign = ContentAlignment.MiddleLeft;
-            btnThem.UseVisualStyleBackColor = false;
-            btnThem.Click += btnThem_Click;
-            // 
-            // btnCapnhat
-            // 
-            btnCapnhat.BackColor = Color.FromArgb(20, 38, 60);
-            btnCapnhat.Cursor = Cursors.Hand;
-            btnCapnhat.FlatAppearance.BorderColor = Color.FromArgb(72, 95, 122);
-            btnCapnhat.FlatAppearance.MouseOverBackColor = Color.FromArgb(34, 58, 88);
-            btnCapnhat.FlatStyle = FlatStyle.Flat;
-            btnCapnhat.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            btnCapnhat.ForeColor = Color.White;
-            btnCapnhat.Location = new Point(14, 122);
-            btnCapnhat.Margin = new Padding(0, 0, 0, 10);
-            btnCapnhat.Name = "btnCapnhat";
-            btnCapnhat.Padding = new Padding(14, 0, 0, 0);
-            btnCapnhat.Size = new Size(228, 46);
-            btnCapnhat.TabIndex = 2;
-            btnCapnhat.Text = "📝   Cập nhật";
-            btnCapnhat.TextAlign = ContentAlignment.MiddleLeft;
-            btnCapnhat.UseVisualStyleBackColor = false;
-            btnCapnhat.Click += btnCapnhat_Click;
-            // 
-            // btnXoa
-            // 
-            btnXoa.BackColor = Color.FromArgb(20, 38, 60);
-            btnXoa.Cursor = Cursors.Hand;
-            btnXoa.FlatAppearance.BorderColor = Color.FromArgb(72, 95, 122);
-            btnXoa.FlatAppearance.MouseOverBackColor = Color.FromArgb(34, 58, 88);
-            btnXoa.FlatStyle = FlatStyle.Flat;
-            btnXoa.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            btnXoa.ForeColor = Color.White;
-            btnXoa.Location = new Point(14, 178);
-            btnXoa.Margin = new Padding(0, 0, 0, 10);
-            btnXoa.Name = "btnXoa";
-            btnXoa.Padding = new Padding(14, 0, 0, 0);
-            btnXoa.Size = new Size(228, 46);
-            btnXoa.TabIndex = 3;
-            btnXoa.Text = "🗑   Xóa";
-            btnXoa.TextAlign = ContentAlignment.MiddleLeft;
-            btnXoa.UseVisualStyleBackColor = false;
-            btnXoa.Click += btnXoa_Click;
-            // 
             // btnThemloai
             // 
             btnThemloai.BackColor = Color.FromArgb(20, 38, 60);
@@ -306,7 +158,7 @@ namespace QuanLyCoSoVatChat
             btnThemloai.FlatStyle = FlatStyle.Flat;
             btnThemloai.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
             btnThemloai.ForeColor = Color.White;
-            btnThemloai.Location = new Point(14, 234);
+            btnThemloai.Location = new Point(14, 66);
             btnThemloai.Margin = new Padding(0, 0, 0, 10);
             btnThemloai.Name = "btnThemloai";
             btnThemloai.Padding = new Padding(14, 0, 0, 0);
@@ -326,11 +178,11 @@ namespace QuanLyCoSoVatChat
             btnTrangThai.FlatStyle = FlatStyle.Flat;
             btnTrangThai.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
             btnTrangThai.ForeColor = Color.White;
-            btnTrangThai.Location = new Point(14, 290);
+            btnTrangThai.Location = new Point(14, 122);
             btnTrangThai.Margin = new Padding(0, 0, 0, 10);
             btnTrangThai.Name = "btnTrangThai";
             btnTrangThai.Padding = new Padding(14, 0, 0, 0);
-            btnTrangThai.Size = new Size(228, 46);
+            btnTrangThai.Size = new Size(231, 46);
             btnTrangThai.TabIndex = 9;
             btnTrangThai.Text = "🛠   Quản lý trạng thái";
             btnTrangThai.TextAlign = ContentAlignment.MiddleLeft;
@@ -346,7 +198,7 @@ namespace QuanLyCoSoVatChat
             btnNhapexcel.FlatStyle = FlatStyle.Flat;
             btnNhapexcel.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
             btnNhapexcel.ForeColor = Color.White;
-            btnNhapexcel.Location = new Point(14, 346);
+            btnNhapexcel.Location = new Point(14, 178);
             btnNhapexcel.Margin = new Padding(0, 0, 0, 10);
             btnNhapexcel.Name = "btnNhapexcel";
             btnNhapexcel.Padding = new Padding(14, 0, 0, 0);
@@ -366,7 +218,7 @@ namespace QuanLyCoSoVatChat
             btnXuatExcel.FlatStyle = FlatStyle.Flat;
             btnXuatExcel.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
             btnXuatExcel.ForeColor = Color.White;
-            btnXuatExcel.Location = new Point(14, 402);
+            btnXuatExcel.Location = new Point(14, 234);
             btnXuatExcel.Margin = new Padding(0, 0, 0, 10);
             btnXuatExcel.Name = "btnXuatExcel";
             btnXuatExcel.Padding = new Padding(14, 0, 0, 0);
@@ -386,7 +238,7 @@ namespace QuanLyCoSoVatChat
             btnnewuser.FlatStyle = FlatStyle.Flat;
             btnnewuser.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
             btnnewuser.ForeColor = Color.White;
-            btnnewuser.Location = new Point(14, 458);
+            btnnewuser.Location = new Point(14, 290);
             btnnewuser.Margin = new Padding(0, 0, 0, 10);
             btnnewuser.Name = "btnnewuser";
             btnnewuser.Padding = new Padding(14, 0, 0, 0);
@@ -406,13 +258,13 @@ namespace QuanLyCoSoVatChat
             btnPheDuyetMK.FlatStyle = FlatStyle.Flat;
             btnPheDuyetMK.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
             btnPheDuyetMK.ForeColor = Color.White;
-            btnPheDuyetMK.Location = new Point(14, 514);
+            btnPheDuyetMK.Location = new Point(14, 346);
             btnPheDuyetMK.Margin = new Padding(0, 0, 0, 10);
             btnPheDuyetMK.Name = "btnPheDuyetMK";
             btnPheDuyetMK.Padding = new Padding(14, 0, 0, 0);
             btnPheDuyetMK.Size = new Size(228, 46);
             btnPheDuyetMK.TabIndex = 8;
-            btnPheDuyetMK.Text = "🔔   Phê duyệt MK";
+            btnPheDuyetMK.Text = "🔔   Quên Mật Khẩu";
             btnPheDuyetMK.TextAlign = ContentAlignment.MiddleLeft;
             btnPheDuyetMK.UseVisualStyleBackColor = false;
             btnPheDuyetMK.Click += btnPheDuyetMK_Click;
@@ -421,7 +273,7 @@ namespace QuanLyCoSoVatChat
             // 
             pnlSidebarBottom.Controls.Add(btnDongmain);
             pnlSidebarBottom.Dock = DockStyle.Bottom;
-            pnlSidebarBottom.Location = new Point(0, 748);
+            pnlSidebarBottom.Location = new Point(0, 757);
             pnlSidebarBottom.Name = "pnlSidebarBottom";
             pnlSidebarBottom.Padding = new Padding(14, 10, 14, 14);
             pnlSidebarBottom.Size = new Size(245, 72);
@@ -481,6 +333,66 @@ namespace QuanLyCoSoVatChat
             lblBrand.TextAlign = ContentAlignment.BottomCenter;
             lblBrand.Click += lblBrand_Click;
             // 
+            // btnThem
+            // 
+            btnThem.BackColor = Color.FromArgb(20, 38, 60);
+            btnThem.Cursor = Cursors.Hand;
+            btnThem.FlatAppearance.BorderColor = Color.FromArgb(72, 95, 122);
+            btnThem.FlatAppearance.MouseOverBackColor = Color.FromArgb(34, 58, 88);
+            btnThem.FlatStyle = FlatStyle.Flat;
+            btnThem.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btnThem.ForeColor = Color.White;
+            btnThem.Location = new Point(491, 6);
+            btnThem.Margin = new Padding(10, 0, 0, 10);
+            btnThem.Name = "btnThem";
+            btnThem.Padding = new Padding(14, 0, 0, 0);
+            btnThem.Size = new Size(167, 36);
+            btnThem.TabIndex = 1;
+            btnThem.Text = "➕   Thêm mới";
+            btnThem.TextAlign = ContentAlignment.MiddleLeft;
+            btnThem.UseVisualStyleBackColor = false;
+            btnThem.Click += btnThem_Click;
+            // 
+            // btnCapnhat
+            // 
+            btnCapnhat.BackColor = Color.FromArgb(20, 38, 60);
+            btnCapnhat.Cursor = Cursors.Hand;
+            btnCapnhat.FlatAppearance.BorderColor = Color.FromArgb(72, 95, 122);
+            btnCapnhat.FlatAppearance.MouseOverBackColor = Color.FromArgb(34, 58, 88);
+            btnCapnhat.FlatStyle = FlatStyle.Flat;
+            btnCapnhat.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btnCapnhat.ForeColor = Color.White;
+            btnCapnhat.Location = new Point(668, 6);
+            btnCapnhat.Margin = new Padding(10, 0, 0, 10);
+            btnCapnhat.Name = "btnCapnhat";
+            btnCapnhat.Padding = new Padding(14, 0, 0, 0);
+            btnCapnhat.Size = new Size(157, 36);
+            btnCapnhat.TabIndex = 2;
+            btnCapnhat.Text = "📝   Cập nhật";
+            btnCapnhat.TextAlign = ContentAlignment.MiddleLeft;
+            btnCapnhat.UseVisualStyleBackColor = false;
+            btnCapnhat.Click += btnCapnhat_Click;
+            // 
+            // btnXoa
+            // 
+            btnXoa.BackColor = Color.FromArgb(20, 38, 60);
+            btnXoa.Cursor = Cursors.Hand;
+            btnXoa.FlatAppearance.BorderColor = Color.FromArgb(72, 95, 122);
+            btnXoa.FlatAppearance.MouseOverBackColor = Color.FromArgb(34, 58, 88);
+            btnXoa.FlatStyle = FlatStyle.Flat;
+            btnXoa.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btnXoa.ForeColor = Color.White;
+            btnXoa.Location = new Point(835, 6);
+            btnXoa.Margin = new Padding(10, 0, 0, 10);
+            btnXoa.Name = "btnXoa";
+            btnXoa.Padding = new Padding(14, 0, 0, 0);
+            btnXoa.Size = new Size(115, 36);
+            btnXoa.TabIndex = 3;
+            btnXoa.Text = "🗑   Xóa";
+            btnXoa.TextAlign = ContentAlignment.MiddleLeft;
+            btnXoa.UseVisualStyleBackColor = false;
+            btnXoa.Click += btnXoa_Click;
+            // 
             // pnlMain
             // 
             pnlMain.BackColor = Color.FromArgb(238, 242, 247);
@@ -492,7 +404,7 @@ namespace QuanLyCoSoVatChat
             pnlMain.Location = new Point(245, 0);
             pnlMain.Name = "pnlMain";
             pnlMain.Padding = new Padding(18, 14, 18, 14);
-            pnlMain.Size = new Size(1115, 820);
+            pnlMain.Size = new Size(1368, 829);
             pnlMain.TabIndex = 1;
             // 
             // panel2
@@ -503,7 +415,7 @@ namespace QuanLyCoSoVatChat
             panel2.Dock = DockStyle.Fill;
             panel2.Location = new Point(18, 142);
             panel2.Name = "panel2";
-            panel2.Size = new Size(1079, 389);
+            panel2.Size = new Size(1332, 398);
             panel2.TabIndex = 2;
             panel2.Paint += panel2_Paint;
             // 
@@ -512,32 +424,32 @@ namespace QuanLyCoSoVatChat
             dgvCosovatchat.AllowUserToAddRows = false;
             dgvCosovatchat.AllowUserToDeleteRows = false;
             dgvCosovatchat.AllowUserToResizeRows = false;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(248, 250, 252);
-            dgvCosovatchat.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle4.BackColor = Color.FromArgb(248, 250, 252);
+            dgvCosovatchat.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
             dgvCosovatchat.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvCosovatchat.BackgroundColor = Color.White;
             dgvCosovatchat.BorderStyle = BorderStyle.None;
             dgvCosovatchat.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvCosovatchat.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(226, 232, 240);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            dataGridViewCellStyle2.ForeColor = Color.FromArgb(30, 41, 59);
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dgvCosovatchat.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = Color.FromArgb(226, 232, 240);
+            dataGridViewCellStyle5.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            dataGridViewCellStyle5.ForeColor = Color.FromArgb(30, 41, 59);
+            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
+            dgvCosovatchat.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             dgvCosovatchat.ColumnHeadersHeight = 38;
             dgvCosovatchat.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvCosovatchat.Columns.AddRange(new DataGridViewColumn[] { colma, colTen, colLoai, colPhong, ColSoluong, colTinhtrang, ColNgaynhap, ColGhichu });
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = SystemColors.Window;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle3.ForeColor = Color.FromArgb(30, 41, 59);
-            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(219, 234, 254);
-            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(15, 23, 42);
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dgvCosovatchat.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = SystemColors.Window;
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle6.ForeColor = Color.FromArgb(30, 41, 59);
+            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(219, 234, 254);
+            dataGridViewCellStyle6.SelectionForeColor = Color.FromArgb(15, 23, 42);
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
+            dgvCosovatchat.DefaultCellStyle = dataGridViewCellStyle6;
             dgvCosovatchat.Dock = DockStyle.Fill;
             dgvCosovatchat.EditMode = DataGridViewEditMode.EditProgrammatically;
             dgvCosovatchat.EnableHeadersVisualStyles = false;
@@ -550,14 +462,14 @@ namespace QuanLyCoSoVatChat
             dgvCosovatchat.RowHeadersWidth = 51;
             dgvCosovatchat.RowTemplate.Height = 34;
             dgvCosovatchat.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvCosovatchat.Size = new Size(1077, 387);
+            dgvCosovatchat.Size = new Size(1330, 396);
             dgvCosovatchat.TabIndex = 1;
             dgvCosovatchat.CellClick += dgvCosovatchat_CellClick;
             dgvCosovatchat.CellContentClick += dgvCosovatchat_CellContentClick;
             // 
             // colma
             // 
-            colma.DataPropertyName = "ma";
+            colma.DataPropertyName = "Ma";
             colma.FillWeight = 60F;
             colma.HeaderText = "Mã";
             colma.MinimumWidth = 6;
@@ -567,7 +479,7 @@ namespace QuanLyCoSoVatChat
             // 
             // colTen
             // 
-            colTen.DataPropertyName = "ten";
+            colTen.DataPropertyName = "Ten";
             colTen.FillWeight = 120F;
             colTen.HeaderText = "Tên cơ sở";
             colTen.MinimumWidth = 6;
@@ -577,7 +489,7 @@ namespace QuanLyCoSoVatChat
             // 
             // colLoai
             // 
-            colLoai.DataPropertyName = "loai";
+            colLoai.DataPropertyName = "Loai";
             colLoai.FillWeight = 90F;
             colLoai.HeaderText = "Loại";
             colLoai.MinimumWidth = 6;
@@ -587,7 +499,7 @@ namespace QuanLyCoSoVatChat
             // 
             // colPhong
             // 
-            colPhong.DataPropertyName = "phongkhuvuc";
+            colPhong.DataPropertyName = "PhongKhuVuc";
             colPhong.HeaderText = "Phòng / Khu vực";
             colPhong.MinimumWidth = 6;
             colPhong.Name = "colPhong";
@@ -596,7 +508,7 @@ namespace QuanLyCoSoVatChat
             // 
             // ColSoluong
             // 
-            ColSoluong.DataPropertyName = "soluong";
+            ColSoluong.DataPropertyName = "SoLuong";
             ColSoluong.FillWeight = 65F;
             ColSoluong.HeaderText = "Số lượng";
             ColSoluong.MinimumWidth = 6;
@@ -606,7 +518,7 @@ namespace QuanLyCoSoVatChat
             // 
             // colTinhtrang
             // 
-            colTinhtrang.DataPropertyName = "tinhtrang";
+            colTinhtrang.DataPropertyName = "TinhTrang";
             colTinhtrang.FillWeight = 95F;
             colTinhtrang.HeaderText = "Tình trạng";
             colTinhtrang.MinimumWidth = 6;
@@ -616,7 +528,7 @@ namespace QuanLyCoSoVatChat
             // 
             // ColNgaynhap
             // 
-            ColNgaynhap.DataPropertyName = "ngaynhap";
+            ColNgaynhap.DataPropertyName = "NgayNhap";
             ColNgaynhap.FillWeight = 85F;
             ColNgaynhap.HeaderText = "Ngày nhập";
             ColNgaynhap.MinimumWidth = 6;
@@ -626,7 +538,7 @@ namespace QuanLyCoSoVatChat
             // 
             // ColGhichu
             // 
-            ColGhichu.DataPropertyName = "ghichu";
+            ColGhichu.DataPropertyName = "GhiChu";
             ColGhichu.FillWeight = 110F;
             ColGhichu.HeaderText = "Ghi chú";
             ColGhichu.MinimumWidth = 6;
@@ -639,13 +551,13 @@ namespace QuanLyCoSoVatChat
             panel3.BackColor = Color.FromArgb(228, 234, 242);
             panel3.BorderStyle = BorderStyle.FixedSingle;
             panel3.Controls.Add(tlpInputs);
-            panel3.Controls.Add(flpDetailButtons);
             panel3.Controls.Add(label2);
+            panel3.Controls.Add(flpDetailButtons);
             panel3.Dock = DockStyle.Bottom;
-            panel3.Location = new Point(18, 531);
+            panel3.Location = new Point(18, 540);
             panel3.Name = "panel3";
             panel3.Padding = new Padding(18, 10, 18, 12);
-            panel3.Size = new Size(1079, 275);
+            panel3.Size = new Size(1332, 275);
             panel3.TabIndex = 3;
             panel3.Paint += panel3_Paint;
             // 
@@ -680,7 +592,7 @@ namespace QuanLyCoSoVatChat
             tlpInputs.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
             tlpInputs.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
             tlpInputs.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
-            tlpInputs.Size = new Size(1041, 175);
+            tlpInputs.Size = new Size(1294, 167);
             tlpInputs.TabIndex = 1;
             // 
             // label13
@@ -689,7 +601,7 @@ namespace QuanLyCoSoVatChat
             label13.AutoSize = true;
             label13.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             label13.ForeColor = Color.FromArgb(30, 41, 59);
-            label13.Location = new Point(3, 10);
+            label13.Location = new Point(3, 9);
             label13.Name = "label13";
             label13.Size = new Size(35, 23);
             label13.TabIndex = 0;
@@ -704,7 +616,8 @@ namespace QuanLyCoSoVatChat
             txtMa.Location = new Point(143, 6);
             txtMa.Margin = new Padding(3, 6, 28, 6);
             txtMa.Name = "txtMa";
-            txtMa.Size = new Size(362, 30);
+            txtMa.ReadOnly = true;
+            txtMa.Size = new Size(488, 30);
             txtMa.TabIndex = 1;
             // 
             // label9
@@ -713,7 +626,7 @@ namespace QuanLyCoSoVatChat
             label9.AutoSize = true;
             label9.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             label9.ForeColor = Color.FromArgb(30, 41, 59);
-            label9.Location = new Point(3, 53);
+            label9.Location = new Point(3, 50);
             label9.Name = "label9";
             label9.Size = new Size(84, 23);
             label9.TabIndex = 2;
@@ -724,11 +637,12 @@ namespace QuanLyCoSoVatChat
             // 
             txtTen.Dock = DockStyle.Fill;
             txtTen.Font = new Font("Segoe UI", 10F);
-            txtTen.Location = new Point(143, 49);
+            txtTen.Location = new Point(143, 47);
             txtTen.Margin = new Padding(3, 6, 28, 6);
             txtTen.Name = "txtTen";
-            txtTen.Size = new Size(362, 30);
+            txtTen.Size = new Size(488, 30);
             txtTen.TabIndex = 3;
+            txtTen.TextChanged += txtTen_TextChanged;
             // 
             // label8
             // 
@@ -736,7 +650,7 @@ namespace QuanLyCoSoVatChat
             label8.AutoSize = true;
             label8.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             label8.ForeColor = Color.FromArgb(30, 41, 59);
-            label8.Location = new Point(3, 96);
+            label8.Location = new Point(3, 91);
             label8.Name = "label8";
             label8.Size = new Size(43, 23);
             label8.TabIndex = 4;
@@ -748,10 +662,10 @@ namespace QuanLyCoSoVatChat
             cboLoai.DropDownStyle = ComboBoxStyle.DropDownList;
             cboLoai.Font = new Font("Segoe UI", 10F);
             cboLoai.FormattingEnabled = true;
-            cboLoai.Location = new Point(143, 92);
+            cboLoai.Location = new Point(143, 88);
             cboLoai.Margin = new Padding(3, 6, 28, 6);
             cboLoai.Name = "cboLoai";
-            cboLoai.Size = new Size(362, 31);
+            cboLoai.Size = new Size(488, 31);
             cboLoai.TabIndex = 5;
             cboLoai.SelectedIndexChanged += cboPhong_SelectedIndexChanged;
             // 
@@ -761,9 +675,9 @@ namespace QuanLyCoSoVatChat
             label7.AutoSize = true;
             label7.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             label7.ForeColor = Color.FromArgb(30, 41, 59);
-            label7.Location = new Point(3, 129);
+            label7.Location = new Point(3, 123);
             label7.Name = "label7";
-            label7.Size = new Size(115, 46);
+            label7.Size = new Size(115, 44);
             label7.TabIndex = 6;
             label7.Text = "Phòng / Khu vực";
             // 
@@ -771,10 +685,10 @@ namespace QuanLyCoSoVatChat
             // 
             txtPhong.Dock = DockStyle.Fill;
             txtPhong.Font = new Font("Segoe UI", 10F);
-            txtPhong.Location = new Point(143, 135);
+            txtPhong.Location = new Point(143, 129);
             txtPhong.Margin = new Padding(3, 6, 28, 6);
             txtPhong.Name = "txtPhong";
-            txtPhong.Size = new Size(362, 30);
+            txtPhong.Size = new Size(488, 30);
             txtPhong.TabIndex = 7;
             // 
             // label6
@@ -783,7 +697,7 @@ namespace QuanLyCoSoVatChat
             label6.AutoSize = true;
             label6.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             label6.ForeColor = Color.FromArgb(30, 41, 59);
-            label6.Location = new Point(536, 10);
+            label6.Location = new Point(662, 9);
             label6.Name = "label6";
             label6.Size = new Size(83, 23);
             label6.TabIndex = 8;
@@ -793,10 +707,10 @@ namespace QuanLyCoSoVatChat
             // 
             txtSoluong.Dock = DockStyle.Fill;
             txtSoluong.Font = new Font("Segoe UI", 10F);
-            txtSoluong.Location = new Point(651, 6);
+            txtSoluong.Location = new Point(777, 6);
             txtSoluong.Margin = new Padding(3, 6, 3, 6);
             txtSoluong.Name = "txtSoluong";
-            txtSoluong.Size = new Size(387, 30);
+            txtSoluong.Size = new Size(514, 30);
             txtSoluong.TabIndex = 9;
             // 
             // label5
@@ -805,7 +719,7 @@ namespace QuanLyCoSoVatChat
             label5.AutoSize = true;
             label5.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             label5.ForeColor = Color.FromArgb(30, 41, 59);
-            label5.Location = new Point(536, 53);
+            label5.Location = new Point(662, 50);
             label5.Name = "label5";
             label5.Size = new Size(94, 23);
             label5.TabIndex = 10;
@@ -819,10 +733,10 @@ namespace QuanLyCoSoVatChat
             cboTinhtrang.Font = new Font("Segoe UI", 10F);
             cboTinhtrang.FormattingEnabled = true;
             cboTinhtrang.Items.AddRange(new object[] { "Đang sử dụng", "Cần sửa chữa", "Hỏng", "Thanh lý" });
-            cboTinhtrang.Location = new Point(651, 49);
+            cboTinhtrang.Location = new Point(777, 47);
             cboTinhtrang.Margin = new Padding(3, 6, 3, 6);
             cboTinhtrang.Name = "cboTinhtrang";
-            cboTinhtrang.Size = new Size(387, 31);
+            cboTinhtrang.Size = new Size(514, 31);
             cboTinhtrang.TabIndex = 11;
             // 
             // label4
@@ -831,7 +745,7 @@ namespace QuanLyCoSoVatChat
             label4.AutoSize = true;
             label4.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             label4.ForeColor = Color.FromArgb(30, 41, 59);
-            label4.Location = new Point(536, 96);
+            label4.Location = new Point(662, 91);
             label4.Name = "label4";
             label4.Size = new Size(97, 23);
             label4.TabIndex = 12;
@@ -842,10 +756,11 @@ namespace QuanLyCoSoVatChat
             txtNgaynhap.BackColor = Color.FromArgb(241, 245, 249);
             txtNgaynhap.Dock = DockStyle.Fill;
             txtNgaynhap.Font = new Font("Segoe UI", 10F);
-            txtNgaynhap.Location = new Point(651, 92);
+            txtNgaynhap.Location = new Point(777, 88);
             txtNgaynhap.Margin = new Padding(3, 6, 3, 6);
             txtNgaynhap.Name = "txtNgaynhap";
-            txtNgaynhap.Size = new Size(387, 30);
+            txtNgaynhap.ReadOnly = true;
+            txtNgaynhap.Size = new Size(514, 30);
             txtNgaynhap.TabIndex = 13;
             // 
             // label3
@@ -854,7 +769,7 @@ namespace QuanLyCoSoVatChat
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             label3.ForeColor = Color.FromArgb(30, 41, 59);
-            label3.Location = new Point(536, 140);
+            label3.Location = new Point(662, 133);
             label3.Name = "label3";
             label3.Size = new Size(70, 23);
             label3.TabIndex = 14;
@@ -865,23 +780,38 @@ namespace QuanLyCoSoVatChat
             // 
             txtGhichu.Dock = DockStyle.Fill;
             txtGhichu.Font = new Font("Segoe UI", 10F);
-            txtGhichu.Location = new Point(651, 135);
+            txtGhichu.Location = new Point(777, 129);
             txtGhichu.Margin = new Padding(3, 6, 3, 6);
             txtGhichu.Name = "txtGhichu";
-            txtGhichu.Size = new Size(387, 30);
+            txtGhichu.Size = new Size(514, 30);
             txtGhichu.TabIndex = 15;
+            // 
+            // label2
+            // 
+            label2.Dock = DockStyle.Top;
+            label2.Font = new Font("Segoe UI", 12.5F, FontStyle.Bold);
+            label2.ForeColor = Color.FromArgb(15, 23, 42);
+            label2.Location = new Point(18, 10);
+            label2.Name = "label2";
+            label2.Size = new Size(1294, 32);
+            label2.TabIndex = 0;
+            label2.Text = "Thông tin bản ghi";
+            label2.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // flpDetailButtons
             // 
             flpDetailButtons.Controls.Add(btnThoat);
             flpDetailButtons.Controls.Add(btnLuu);
             flpDetailButtons.Controls.Add(btnLamtrong);
+            flpDetailButtons.Controls.Add(btnXoa);
+            flpDetailButtons.Controls.Add(btnCapnhat);
+            flpDetailButtons.Controls.Add(btnThem);
             flpDetailButtons.Dock = DockStyle.Bottom;
             flpDetailButtons.FlowDirection = FlowDirection.RightToLeft;
-            flpDetailButtons.Location = new Point(18, 217);
+            flpDetailButtons.Location = new Point(18, 209);
             flpDetailButtons.Name = "flpDetailButtons";
             flpDetailButtons.Padding = new Padding(0, 6, 0, 0);
-            flpDetailButtons.Size = new Size(1041, 44);
+            flpDetailButtons.Size = new Size(1294, 52);
             flpDetailButtons.TabIndex = 2;
             // 
             // btnThoat
@@ -892,7 +822,7 @@ namespace QuanLyCoSoVatChat
             btnThoat.FlatStyle = FlatStyle.Flat;
             btnThoat.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnThoat.ForeColor = Color.White;
-            btnThoat.Location = new Point(939, 6);
+            btnThoat.Location = new Point(1192, 6);
             btnThoat.Margin = new Padding(10, 0, 0, 0);
             btnThoat.Name = "btnThoat";
             btnThoat.Size = new Size(102, 36);
@@ -909,7 +839,7 @@ namespace QuanLyCoSoVatChat
             btnLuu.FlatStyle = FlatStyle.Flat;
             btnLuu.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnLuu.ForeColor = Color.White;
-            btnLuu.Location = new Point(827, 6);
+            btnLuu.Location = new Point(1080, 6);
             btnLuu.Margin = new Padding(10, 0, 0, 0);
             btnLuu.Name = "btnLuu";
             btnLuu.Size = new Size(102, 36);
@@ -926,7 +856,7 @@ namespace QuanLyCoSoVatChat
             btnLamtrong.FlatStyle = FlatStyle.Flat;
             btnLamtrong.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnLamtrong.ForeColor = Color.White;
-            btnLamtrong.Location = new Point(707, 6);
+            btnLamtrong.Location = new Point(960, 6);
             btnLamtrong.Margin = new Padding(10, 0, 0, 0);
             btnLamtrong.Name = "btnLamtrong";
             btnLamtrong.Size = new Size(110, 36);
@@ -934,18 +864,6 @@ namespace QuanLyCoSoVatChat
             btnLamtrong.Text = "Làm trống";
             btnLamtrong.UseVisualStyleBackColor = false;
             btnLamtrong.Click += btnLamtrong_Click;
-            // 
-            // label2
-            // 
-            label2.Dock = DockStyle.Top;
-            label2.Font = new Font("Segoe UI", 12.5F, FontStyle.Bold);
-            label2.ForeColor = Color.FromArgb(15, 23, 42);
-            label2.Location = new Point(18, 10);
-            label2.Name = "label2";
-            label2.Size = new Size(1041, 32);
-            label2.TabIndex = 0;
-            label2.Text = "Thông tin bản ghi";
-            label2.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // pnlSearch
             // 
@@ -955,7 +873,7 @@ namespace QuanLyCoSoVatChat
             pnlSearch.Location = new Point(18, 86);
             pnlSearch.Name = "pnlSearch";
             pnlSearch.Padding = new Padding(0, 10, 0, 10);
-            pnlSearch.Size = new Size(1079, 56);
+            pnlSearch.Size = new Size(1332, 56);
             pnlSearch.TabIndex = 1;
             // 
             // tlpSearch
@@ -972,7 +890,7 @@ namespace QuanLyCoSoVatChat
             tlpSearch.Name = "tlpSearch";
             tlpSearch.RowCount = 1;
             tlpSearch.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpSearch.Size = new Size(1079, 36);
+            tlpSearch.Size = new Size(1332, 36);
             tlpSearch.TabIndex = 0;
             // 
             // txtTimkiem
@@ -985,9 +903,10 @@ namespace QuanLyCoSoVatChat
             txtTimkiem.Margin = new Padding(0, 2, 12, 2);
             txtTimkiem.Name = "txtTimkiem";
             txtTimkiem.PlaceholderText = "🔍  Nhập từ khóa tìm kiếm theo tên, loại hoặc phòng...";
-            txtTimkiem.Size = new Size(827, 32);
+            txtTimkiem.Size = new Size(1080, 32);
             txtTimkiem.TabIndex = 1;
             txtTimkiem.TextChanged += txtTimkiem_TextChanged;
+            txtTimkiem.KeyDown += txtTimkiem_KeyDown;
             // 
             // btnTimkiem
             // 
@@ -998,7 +917,7 @@ namespace QuanLyCoSoVatChat
             btnTimkiem.FlatStyle = FlatStyle.Flat;
             btnTimkiem.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnTimkiem.ForeColor = Color.White;
-            btnTimkiem.Location = new Point(839, 1);
+            btnTimkiem.Location = new Point(1092, 1);
             btnTimkiem.Margin = new Padding(0, 1, 10, 1);
             btnTimkiem.Name = "btnTimkiem";
             btnTimkiem.Size = new Size(115, 34);
@@ -1016,7 +935,7 @@ namespace QuanLyCoSoVatChat
             btnLoadtable.FlatStyle = FlatStyle.Flat;
             btnLoadtable.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnLoadtable.ForeColor = Color.White;
-            btnLoadtable.Location = new Point(964, 1);
+            btnLoadtable.Location = new Point(1217, 1);
             btnLoadtable.Margin = new Padding(0, 1, 0, 1);
             btnLoadtable.Name = "btnLoadtable";
             btnLoadtable.Size = new Size(115, 34);
@@ -1033,7 +952,7 @@ namespace QuanLyCoSoVatChat
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(18, 14);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1079, 72);
+            panel1.Size = new Size(1332, 72);
             panel1.TabIndex = 0;
             panel1.Paint += panel1_Paint;
             // 
@@ -1044,7 +963,7 @@ namespace QuanLyCoSoVatChat
             label1.ForeColor = Color.White;
             label1.Location = new Point(0, 0);
             label1.Name = "label1";
-            label1.Size = new Size(1079, 72);
+            label1.Size = new Size(1332, 72);
             label1.TabIndex = 0;
             label1.Text = "HỆ THỐNG QUẢN LÝ CƠ SỞ VẬT CHẤT";
             label1.TextAlign = ContentAlignment.MiddleCenter;
@@ -1059,41 +978,15 @@ namespace QuanLyCoSoVatChat
             label12.Text = "Theo dõi phòng học, thiết bị và tình trạng sử dụng";
             label12.Visible = false;
             // 
-            // label10
-            // 
-            label10.Location = new Point(0, 0);
-            label10.Name = "label10";
-            label10.Size = new Size(100, 23);
-            label10.TabIndex = 0;
-            // 
-            // label11
-            // 
-            label11.Location = new Point(0, 0);
-            label11.Name = "label11";
-            label11.Size = new Size(100, 23);
-            label11.TabIndex = 0;
-            // 
-            // contextMenuStrip1
-            // 
-            contextMenuStrip1.ImageScalingSize = new Size(20, 20);
-            contextMenuStrip1.Name = "contextMenuStrip1";
-            contextMenuStrip1.Size = new Size(61, 4);
-            // 
-            // imageList1
-            // 
-            imageList1.ColorDepth = ColorDepth.Depth32Bit;
-            imageList1.ImageSize = new Size(16, 16);
-            imageList1.TransparentColor = Color.Transparent;
-            // 
-            // Form1
+            // FrmAdmin
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1360, 820);
+            ClientSize = new Size(1613, 829);
             Controls.Add(pnlMain);
             Controls.Add(pnlSidebar);
             MinimumSize = new Size(1100, 700);
-            Name = "Form1";
+            Name = "FrmAdmin";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Quản lý cơ sở vật chất";
             Load += Form1_Load;
@@ -1120,61 +1013,30 @@ namespace QuanLyCoSoVatChat
         private Panel pnlSidebar;
         private Panel pnlSidebarTop;
         private Label lblBrand;
+        private Label lblBrandIcon;
         private FlowLayoutPanel flpMenu;
         private Panel pnlSidebarBottom;
         private Button btnDanhSach;
+        private Button btnThemloai;
+        private Button btnTrangThai;
+        private Button btnNhapexcel;
+        private Button btnXuatExcel;
+        private Button btnnewuser;
+        private Button btnPheDuyetMK;
+        private Button btnDongmain;
 
         private Panel pnlMain;
+        private Panel panel1;
+        private Label label1;
+        private Label label12;
         private Panel pnlSearch;
         private TableLayoutPanel tlpSearch;
-        private TableLayoutPanel tlpInputs;
-        private FlowLayoutPanel flpDetailButtons;
-
-        private Label label1;
-        private Panel panel1;
-        private Panel panel2;
-        private Panel panel3;
-        private Label label9;
-        private Label label8;
-        private Label label7;
-        private Label label6;
-        private Label label5;
-        private Label label4;
-        private Label label3;
-        private Label label2;
-        private TextBox txtPhong;
-        private TextBox txtNgaynhap;
-        private TextBox txtSoluong;
-        private TextBox txtTen;
-        private ComboBox cboTinhtrang;
-        private ComboBox cboLoai;
-        private Button btnCapnhat;
-        private Button btnXoa;
-        private Button btnLuu;
-        private Button btnThoat;
-        private Button btnLamtrong;
-        private Button btnThem;
-        private TextBox txtGhichu;
-        private DataGridView dgvCosovatchat;
-        private Label label10;
-        private Label label12;
-        private Label label11;
         private TextBox txtTimkiem;
         private Button btnTimkiem;
         private Button btnLoadtable;
-        private Button btnThemloai;
-        private Label label13;
-        private TextBox txtMa;
-        private ContextMenuStrip contextMenuStrip1;
-        private Button btnnewuser;
-        private Button btnPheDuyetMK;
-        private NotifyIcon notifyIcon1;
-        private NotifyIcon notifyIcon2;
-        private NotifyIcon notifyIcon3;
-        private ImageList imageList1;
-        private SqlDataAdapter sqlDataAdapter1;
-        private Button btnNhapexcel;
-        private Button btnDongmain;
+
+        private Panel panel2;
+        private DataGridView dgvCosovatchat;
         private DataGridViewTextBoxColumn colma;
         private DataGridViewTextBoxColumn colTen;
         private DataGridViewTextBoxColumn colLoai;
@@ -1183,8 +1045,33 @@ namespace QuanLyCoSoVatChat
         private DataGridViewTextBoxColumn colTinhtrang;
         private DataGridViewTextBoxColumn ColNgaynhap;
         private DataGridViewTextBoxColumn ColGhichu;
-        private Label lblBrandIcon;
-        private Button btnXuatExcel;
-        private Button btnTrangThai;
+
+        private Panel panel3;
+        private Label label2;
+        private TableLayoutPanel tlpInputs;
+        private Label label13;
+        private TextBox txtMa;
+        private Label label9;
+        private TextBox txtTen;
+        private Label label8;
+        private ComboBox cboLoai;
+        private Label label7;
+        private TextBox txtPhong;
+        private Label label6;
+        private TextBox txtSoluong;
+        private Label label5;
+        private ComboBox cboTinhtrang;
+        private Label label4;
+        private TextBox txtNgaynhap;
+        private Label label3;
+        private TextBox txtGhichu;
+
+        private FlowLayoutPanel flpDetailButtons;
+        private Button btnThem;
+        private Button btnCapnhat;
+        private Button btnXoa;
+        private Button btnLamtrong;
+        private Button btnLuu;
+        private Button btnThoat;
     }
 }

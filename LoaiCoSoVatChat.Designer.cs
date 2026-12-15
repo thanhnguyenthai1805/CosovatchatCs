@@ -50,7 +50,41 @@ namespace QuanLyCoSoVatChat
                 MessageBox.Show("Lỗi tải loại cơ sở vật chất: " + ex.Message);
             }
         }
+        public void CheDoNhung(Action khiQuayLai)
+        {
+            // Ẩn thanh sidebar bên trái của form Loại vì FrmAdmin đã có sidebar rồi
+            pnlSidebar.Visible = false;
 
+            // Đưa các nút Thêm, Cập nhật, Xóa, Làm trống xuống thanh nút bấm bên dưới để dễ thao tác
+            flpDetailButtons.Controls.Add(btnLamtrong);
+            flpDetailButtons.Controls.Add(btnXoaloai);
+            flpDetailButtons.Controls.Add(btnCapnhatloai);
+            flpDetailButtons.Controls.Add(btnThemloai);
+
+            // Chỉnh kích thước các nút vừa đưa xuống cho đồng đều với nút Lưu / Hủy
+            foreach (Button btn in new[] { btnThemloai, btnCapnhatloai, btnXoaloai, btnLamtrong })
+            {
+                btn.Size = new Size(125, 36);
+                btn.Padding = new Padding(8, 0, 0, 0);
+                btn.Margin = new Padding(10, 0, 0, 0);
+            }
+
+            // Tạo nút "Quay lại" đặt ở góc trên bên phải tiêu đề để quay về Danh sách CSVC
+            Button btnQuayLai = new Button();
+            btnQuayLai.Text = "⬅ Quay lại CSVC";
+            btnQuayLai.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnQuayLai.ForeColor = Color.White;
+            btnQuayLai.BackColor = Color.FromArgb(37, 117, 212);
+            btnQuayLai.FlatStyle = FlatStyle.Flat;
+            btnQuayLai.FlatAppearance.BorderSize = 0;
+            btnQuayLai.Size = new Size(165, 38);
+            btnQuayLai.Dock = DockStyle.Right;
+            btnQuayLai.Cursor = Cursors.Hand;
+            btnQuayLai.Click += (s, e) => khiQuayLai?.Invoke();
+
+            panel2.Padding = new Padding(12);
+            panel2.Controls.Add(btnQuayLai);
+        }
         #region Windows Form Designer generated code
 
         private void InitializeComponent()
